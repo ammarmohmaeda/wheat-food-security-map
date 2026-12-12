@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-<title>خريطة القمح والأمن الغذائي | تحليل تفاعلي</title>
-<meta name="description" content="خريطة تفاعلية لإنتاج القمح والأمن الغذائي في 51 دولة، مبنية على بيانات USDA PSD لموسم 2023/24: تظليل خرائطي، ترتيب المنتجين، فجوات الاستيراد، ومحاكاة سيناريوهات." />
+<title>خريطة المحاصيل والأمن الغذائي | 5 محاصيل • 10 مواسم</title>
+<meta name="description" content="خريطة تفاعلية لخمسة محاصيل (قمح، ذرة، أرز، شعير، فول صويا) في 140 دولة ومنطقة من 2015/16 حتى 2024/25 على بيانات USDA PSD، مع محلل أسئلة يعمل داخل الصفحة بدون سيرفر." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="خريطة القمح والأمن الغذائي" />
-<meta property="og:description" content="إنتاج القمح والاستهلاك والواردات وفجوات الاكتفاء في 51 دولة، موسم 2023/24 (USDA PSD)." />
+<meta property="og:title" content="خريطة المحاصيل والأمن الغذائي" />
+<meta property="og:description" content="5 محاصيل • 10 مواسم • 140 دولة: إنتاج واستهلاك وواردات واكتفاء ذاتي (USDA PSD)، ومحلل أسئلة داخل الصفحة." />
 <meta property="og:locale" content="ar_EG" />
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -110,7 +110,7 @@ input[type=range]{width:100%;accent-color:var(--g1)}
 details{margin-top:10px;font-size:12px}
 pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11px;margin-top:6px;text-align:left}
 
-.chat{position:fixed;left:320px;bottom:30px;width:360px;height:min(420px,calc(100vh - 380px));min-height:240px;z-index:16;background:#fff;border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.chat{position:fixed;left:320px;bottom:30px;width:360px;height:min(600px,calc(100vh - 130px));min-height:320px;z-index:16;background:#fff;border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
 .chat-header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
 .chat-header .x{margin-inline-start:auto;background:transparent;border:0;color:#fff;font-size:16px;cursor:pointer}
 .chat-messages{flex:1;overflow-y:auto;padding:12px;background:#f8f9fa}
@@ -193,25 +193,85 @@ pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11p
   .seg button{font-size:11px;padding:6px 2px}
   .sidebar,.chat{left:8px;right:8px;top:auto;bottom:26px;width:auto;height:54vh;max-height:none}
 }
+
+/* ---- crop/year pickers ---- */
+.pickers{display:flex;gap:6px}
+.pickers select{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:9px;padding:5px 8px;font:inherit;font-size:12px;cursor:pointer}
+.pickers select option{color:#111}
+/* ---- analyst ---- */
+.modes{display:flex;gap:6px;padding:8px 10px;background:#fff;border-bottom:1px solid #eef0f2}
+.modes .mode{flex:1;border:1px solid #d7dbe0;background:#fff;border-radius:9px;padding:6px;font:inherit;font-size:12px;cursor:pointer;color:#374151}
+.modes .mode.on{background:var(--g1);color:#fff;border-color:var(--g1);font-weight:700}
+.pane{flex:1;display:flex;flex-direction:column;min-height:0}
+.pane.hidden{display:none}
+.an-log{flex:1;overflow-y:auto;padding:10px;background:#f8f9fa;font-size:13px}
+.an-q{align-self:flex-end;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:6px 10px;border-radius:12px;margin:6px 0;max-width:90%;font-size:12.5px;line-height:1.6}
+.an-a{background:#fff;border-radius:12px;padding:10px;margin:6px 0;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.an-chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.an-chips span{background:#eef6f1;color:#0f6b3f;border-radius:6px;padding:1px 6px;font-size:10.5px;white-space:nowrap}
+.an-text{font-size:12.5px;line-height:1.85}
+.an-bars{margin:8px 0 2px}
+.an-bar{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:11px}
+.an-bar .l{width:33%;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#374151}
+.an-bar .t{flex:1;height:9px;background:#eef0f2;border-radius:5px;overflow:hidden}
+.an-bar .t i{display:block;height:100%;border-radius:5px}
+.an-bar b{width:54px;text-align:left;font-weight:700;font-size:11px;color:#111827}
+.an-cap{font-size:10px;color:#6b7280;margin-top:2px}
+.an-sparkwrap{margin:8px 0 2px}
+.an-spark{width:100%;height:64px;display:block}
+.an-x{display:flex;justify-content:space-between;font-size:10px;color:#6b7280;direction:ltr}
+.an-follow{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.an-follow button{border:1px solid #d7dbe0;background:#fbfcfd;border-radius:14px;padding:3px 9px;font:inherit;font-size:11px;cursor:pointer;color:#0f6b3f}
+.an-starters{display:flex;flex-wrap:nowrap;gap:5px;padding:8px 10px;border-top:1px solid #eef0f2;overflow-x:auto;overflow-y:hidden}
+.an-chips span.inh{background:#fef3c7;color:#92400e}
+.an-tbl{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0}
+.an-tbl td{padding:2px 0;border-bottom:1px solid #f1f3f5}
+.an-tbl td:first-child{color:#6b7280}
+.an-tbl td:last-child{text-align:left;font-weight:700;color:#111827}
+.an-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:10.5px;color:#374151;margin:6px 0 2px}
+.an-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:3px;vertical-align:middle}
+.an-grp{margin:4px 0}
+.an-gtitle{font-size:10.5px;color:#6b7280;margin:6px 0 2px;display:flex;justify-content:space-between}
+.an-gtitle b{color:#111827}
+.aggline{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#4b5563;padding:6px 10px;background:#fbfcfd;border-bottom:1px solid #eef0f2;line-height:1.5}
+.aggline input{accent-color:#0f6b3f}
+.an-starters button{border:1px solid #d7dbe0;background:#fbfcfd;border-radius:14px;padding:4px 9px;font:inherit;font-size:11px;cursor:pointer;color:#0f6b3f;white-space:nowrap;flex:none}
+@media (max-width:760px){
+  .pickers select{font-size:11px;padding:4px 5px}
+  .brand small{display:none}
+  .chat{height:72vh}
+}
+@media (max-width:768px){
+  .topbar{flex-wrap:wrap;gap:6px;padding:8px 10px}
+  .search{display:none}
+  .brand{order:1;flex:1 1 55%;min-width:0}
+  .brand h1{font-size:13px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-actions{order:2;flex:none;gap:6px}
+  .pickers{order:3;flex:1 1 100%}
+  .pickers select{flex:1;font-size:12px;padding:5px 8px}
+  .toolbar{top:122px}
+}
+.badges #badge-season{display:none}
 </style>
 </head>
 <body>
 
-<div id="map" aria-label="خريطة إنتاج القمح"></div>
+<div id="map" aria-label="خريطة إنتاج المحاصيل"></div>
 <div id="fatal">تعذّر تحميل مكتبة الخريطة (Leaflet).<br>تأكد من الاتصال بالإنترنت ثم أعد تحميل الصفحة.</div>
 <div id="toast"></div>
 
 <header class="topbar">
   <div class="brand">
     <span style="font-size:28px">🌾</span>
-    <div><h1>خريطة القمح والأمن الغذائي</h1><small>بيانات USDA لموسم 2023/24 • أمن غذائي • محاكاة سيناريوهات</small></div>
+    <div><h1>خريطة المحاصيل والأمن الغذائي</h1><small>5 محاصيل • 2015/16 – 2024/25 • USDA PSD</small></div>
   </div>
   <div class="search">
     <i class="fas fa-search"></i>
     <input id="search" list="country-list" placeholder="ابحث عن دولة..." autocomplete="off" />
     <datalist id="country-list"></datalist>
   </div>
-  <div class="badges"><span id="badge-count">—</span><span>موسم 2023/24</span></div>
+  <div class="badges"><span id="badge-count">—</span><span id="badge-season">2024/25</span></div>
+  <div class="pickers"><select id="sel-crop" aria-label="المحصول"></select><select id="sel-year" aria-label="الموسم"></select></div>
   <div class="top-actions">
     <button class="icon-btn" id="btn-side" title="اللوحة الجانبية"><i class="fas fa-chart-bar"></i></button>
     <button class="icon-btn" id="btn-chat" title="بحث سريع في البيانات"><i class="fas fa-magnifying-glass"></i></button>
@@ -262,13 +322,14 @@ pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11p
 
     <div id="tab-rank" class="tab-pane">
       <div class="hint" id="rank-title"></div>
+      <label class="aggline" style="background:transparent;border:0;padding:0 0 8px"><input type="checkbox" class="agg-toggle" checked /> استبعاد التجميعات (مثل الاتحاد الأوروبي) من الترتيب</label>
       <div id="rank-list"></div>
     </div>
 
     <div id="tab-charts" class="tab-pane">
       <h4 id="chart1-title">أعلى 10 دول</h4>
       <div class="chart-box"><canvas id="chart-top"></canvas></div>
-      <h4>من يُنتج قمح العالم؟ (حصة من الإنتاج العالمي)</h4>
+      <h4>أكبر المنتجين وحصتهم من الإنتاج العالمي</h4>
       <div class="chart-box sm"><canvas id="chart-share"></canvas></div>
     </div>
 
@@ -304,13 +365,14 @@ pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11p
     <div id="tab-sources" class="tab-pane">
       <p class="hint">كل رقم في الموقع له مصدر مسمّى. آخر تحديث للبيانات: <b>12 ديسمبر 2026</b>.</p>
       <table class="tbl src">
-        <tr><th>المؤشر</th><th>المصدر والسنة</th></tr>
-        <tr><td>الإنتاج، المساحة المحصودة، الإنتاجية، الاستهلاك المحلي (غذاء + أعلاف + استخدام صناعي)، الواردات، الصادرات</td>
-            <td>USDA FAS — Production, Supply and Distribution (PSD)، قمح، موسم 2023/24، آخر مراجعة شهرية.
+        <tr><th>المؤشر</th><th>المصدر والجدول والسنة</th></tr>
+        <tr><td>الإنتاج، المساحة المحصودة، الإنتاجية، الاستهلاك المحلي (غذاء + أعلاف + استخدام صناعي)، الواردات، الصادرات، المخزون آخر الموسم</td>
+            <td>USDA FAS — Production, Supply and Distribution (PSD)، جدول <code>psd_grains_pulses</code> للقمح والذرة والأرز والشعير، وجدول <code>psd_oilseeds</code> لفول الصويا، لكل المواسم من 2015/16 حتى 2024/25، آخر مراجعة شهرية.
             <a href="https://apps.fas.usda.gov/psdonline/app/index.html" target="_blank" rel="noopener">psdonline</a></td></tr>
-        <tr><td>الإنتاج والإنتاجية لفرنسا وألمانيا وإسبانيا وإيطاليا وبولندا ورومانيا</td>
-            <td>FAOSTAT سنة 2023، عبر <a href="https://ourworldindata.org/grapher/wheat-production" target="_blank" rel="noopener">Our World in Data</a>.
-            USDA ينشر الاتحاد الأوروبي كتجميع واحد، فالمساحة لهذه الدول محسوبة = الإنتاج ÷ الإنتاجية، والاستهلاك القطري غير متاح.</td></tr>
+        <tr><td>الأرز</td><td>أرقام USDA للأرز المطحون (Rice, Milled) لا الأرز الشعير، فالوحدات كلها مليون طن مطحون.</td></tr>
+        <tr><td>عدد السكان (لحساب نصيب الفرد)</td>
+            <td>World Bank — <code>SP.POP.TOTL</code>، سنة بداية الموسم نفسها.
+            <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener">data.worldbank.org</a></td></tr>
         <tr><td>حدود الدول</td><td>Natural Earth، admin 0 countries، مقياس 1:110 مليون</td></tr>
         <tr><td>الخرائط الأساسية</td><td>Esri Gray Canvas وWorld Imagery، وOpenStreetMap وOpenTopoMap</td></tr>
       </table>
@@ -319,19 +381,21 @@ pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11p
       <ul class="formulas">
         <li><b>الاكتفاء الذاتي</b> = الإنتاج ÷ الاستهلاك المحلي × 100. فوق 150% يُعرض «مُصدِّر» بدل نسبة.</li>
         <li><b>الفجوة</b> = الاستهلاك − الإنتاج (لا تقل عن صفر)، والواردات المعروضة هي أرقام USDA الفعلية لا تقدير.</li>
+        <li><b>نصيب الفرد</b> = الاستهلاك المحلي (مليون طن) ÷ عدد السكان (مليون نسمة) = كجم للفرد في السنة.</li>
         <li><b>فاتورة الاستيراد</b> = الواردات × سعر الطن. السعر <b>افتراض</b> افتراضي 260 دولار/طن وقابل للتعديل، وليس من المصدر.</li>
         <li><b>الإنتاجية</b> = الإنتاج ÷ المساحة المحصودة.</li>
+        <li><b>الموسم</b> 2024/25 = سنة بداية الموسم 2024، وكل الترتيب والمقارنات على سنة البداية.</li>
       </ul>
 
       <h4>حدود البيانات</h4>
-      <p class="hint">41 دولة من 51 تأتي من USDA PSD. ست دول أوروبية من FAOSTAT بدون استهلاك قطري، فلا يظهر لها اكتفاء ذاتي.
-      أربع دول (فلسطين، قطر، جيبوتي، جزر القمر) لا توجد لها بيانات قمح في USDA، وتُعرض رمادية بدل تقدير رقم.</p>
-      <p class="hint">إجمالي العالم المعروض = مجموع الدول في USDA PSD لموسم 2023/24.</p>
+      <p class="hint">USDA ينشر الاتحاد الأوروبي كتجميع واحد، فالدول الأعضاء مش صفوف منفصلة؛ التجميع ظاهر كصف باسم «الاتحاد الأوروبي» في الترتيب والجداول، ومش بيتعرض على الخريطة لأن مالوش حدود دولة.</p>
+      <p class="hint">الدول اللي مش موجودة في USDA للمحصول المختار بتظهر رمادية، من غير تقدير رقم. سبع دول ومناطق صغيرة (البحرين، بربادوس، الرأس الأخضر، هونغ كونغ، موريشيوس، ريونيون، سنغافورة) مالها حدود في مقياس 1:110 مليون، فهي في الجداول والترتيب بس.</p>
+      <p class="hint">إجمالي العالم المعروض = مجموع الصفوف المحمّلة للمحصول والموسم المختارين.</p>
       <p class="hint">إعداد: <b>عمار محمد</b> — <a href="https://github.com/ammarmohmaeda" target="_blank" rel="noopener">GitHub</a> — <a href="https://www.linkedin.com/in/ammar-mohamed-4aa576218" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
 
     <div id="tab-data" class="tab-pane">
-      <p class="hint">البيانات الافتراضية من USDA PSD لموسم 2023/24 (التفاصيل في تبويب «المصادر»). تقدر تستبدلها بملف CSV بتاعك، وترجّع الافتراضي في أي وقت.</p>
+      <p class="hint">البيانات الافتراضية من USDA PSD (خمسة محاصيل، 2015/16 حتى 2024/25، التفاصيل في تبويب «المصادر»). تقدر تستبدلها بملف CSV بتاعك، وترجّع الافتراضي في أي وقت.</p>
       <label class="f">إجمالي إنتاج العالم (مليون طن)</label>
       <input class="full" type="number" id="world-total" min="1" step="1" />
       <div>
@@ -363,20 +427,22 @@ arab        = 1 لو دولة عربية (اختياري)</pre>
   <span class="dot">•</span>
   <a href="https://www.linkedin.com/in/ammar-mohamed-4aa576218" target="_blank" rel="noopener">LinkedIn</a>
   <span class="dot">•</span>
-  <span>البيانات: USDA PSD — موسم 2023/24</span>
+  <span id="credit-src">البيانات: USDA PSD — موسم 2024/25</span>
 </div>
 
 <section class="chat" id="chat">
   <div class="chat-header">
     <i class="fas fa-magnifying-glass" style="font-size:20px"></i>
-    <div><strong>بحث سريع في البيانات</strong><div style="font-size:10px;opacity:.85">بحث بالكلمات المفتاحية — مش نموذج ذكاء اصطناعي</div></div>
+    <div><strong>اسأل البيانات</strong><div style="font-size:10px;opacity:.85">بحث بالكلمات + محلل أرقام — كله من بيانات الصفحة</div></div>
     <button class="x" id="chat-close" title="إغلاق">✕</button>
   </div>
+  <div class="modes"><button class="mode on" data-mode="search">🔍 بحث سريع</button><button class="mode" data-mode="analyst">🧮 المحلل</button></div>
+  <div class="pane" id="pane-search">
   <div class="chat-messages" id="chat-messages">
     <div class="message assistant"><div class="message-content">👋 أهلاً! اسألني عن إنتاج أي دولة، قارن بين دولتين، اعرف فجوة الاستيراد، أو اطلب سيناريو 2030.<br><br>💡 جرّب: <b>"إنتاج مصر"</b> أو <b>"فاتورة استيراد مصر"</b></div></div>
   </div>
   <div class="quick-chips" id="chips">
-    <span class="chip" data-q="أكبر 10 منتجين للقمح">🏆 أكبر 10</span>
+    <span class="chip" data-q="أكبر 10 منتجين">🏆 أكبر 10</span>
     <span class="chip" data-q="إنتاج مصر">🇪🇬 إنتاج مصر</span>
     <span class="chip" data-q="فاتورة استيراد مصر">💵 فاتورة استيراد مصر</span>
     <span class="chip" data-q="مقارنة بين مصر والهند">⚖️ مقارنة</span>
@@ -388,9 +454,20 @@ arab        = 1 لو دولة عربية (اختياري)</pre>
     <input type="text" class="chat-input" id="chat-input" placeholder="اكتب سؤالك هنا..." />
     <button class="send-btn" id="chat-send"><i class="fas fa-paper-plane"></i></button>
   </div>
+  </div>
+  <div class="pane hidden" id="pane-analyst">
+    <label class="aggline"><input type="checkbox" class="agg-toggle" checked /> استبعاد التجميعات (الاتحاد الأوروبي) من الترتيب — USDA بينشره كتجميع واحد مش دول</label>
+    <div class="an-log" id="an-log"></div>
+    <div class="an-starters" id="an-starters"></div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="an-q" placeholder="اسأل: قارن مصر وروسيا في القمح" />
+      <button class="send-btn" id="an-go"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
 </section>
 
-<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="analyst.js"></script>
 <script src="world.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
@@ -419,10 +496,26 @@ let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3800); }
 
 /* ============================ البيانات الافتراضية ============================ */
-const WHEAT = window.WHEAT || { world: 780, rows: [] };
-const DEFAULT_WORLD = WHEAT.world || 780;
-const DEFAULT_ROWS = WHEAT.rows || [];
-const DATA_UPDATED = WHEAT.updated || '';
+const MD = window.MD || { crops: [], years: [], countries: {}, pop: {}, data: {}, totals: {} };
+const DATA_UPDATED = MD.updated || '';
+const CROP_AR = { wheat: 'القمح', maize: 'الذرة', rice: 'الأرز', barley: 'الشعير', soy: 'فول الصويا' };
+let CUR_CROP = 'wheat', CUR_YEAR = 2024;
+let EXCL_AGG = true;
+function keepRow(d) { return !EXCL_AGG || !d.agg; }
+function cropName() { return CROP_AR[CUR_CROP] || 'القمح'; }
+function seasonLabel(y) { return y + '/' + String(y + 1).slice(2); }
+function rowsFor(crop, year) {
+  const out = [], cd = MD.data[crop] || {};
+  Object.keys(MD.countries).forEach(iso => {
+    const c = MD.countries[iso], r = cd[iso] && cd[iso][String(year)];
+    if (!r) return;
+    out.push({ name: c.ar || c.en, en: c.en, iso: iso, lat: c.lat, lng: c.lng, arab: !!c.arab,
+      p: r.p, a: r.a, cons: r.c, imp: r.i, exp: r.e, stock: r.s, feed: null, fsi: null, agg: iso === 'EUU' ? 1 : 0,
+      pop: (MD.pop[iso] || {})[String(year)] || null, src: 'psd' });
+  });
+  return out;
+}
+function worldTotal(crop, year) { const t = (MD.totals[crop] || {})[String(year)]; return t || 0; }
 
 const ALIASES = {
   'مصر': ['مصر', 'egypt', 'المصرية'],
@@ -465,7 +558,7 @@ const ALIASES = {
   'أوزبكستان': ['أوزبكستان', 'uzbekistan']
 };
 
-let DATA = [], WORLD = DEFAULT_WORLD, T = {}, RANGE = {}, BREAKS = {}, price = 260;
+let DATA = [], WORLD = 0, T = {}, RANGE = {}, BREAKS = {}, price = 260;
 let metric = 'production';
 
 function loadRows(rows) {
@@ -485,10 +578,10 @@ function computeBreaks() {
     return out;
   };
   BREAKS = {
-    production: q(DATA.map(d => d.p), 6),
-    area: q(DATA.map(d => d.a), 6),
-    yield: q(DATA.map(d => d.y), 6),
-    imports: q(DATA.map(d => d.imp), 6),
+    production: [0.1, 1, 5, 20, 50],
+    area: [0.05, 0.5, 2, 5, 10],
+    yield: [1, 2, 3, 4, 6],
+    imports: [0.1, 1, 3, 10, 20],
     selfsuff: [25, 50, 75, 100]
   };
 }
@@ -597,12 +690,10 @@ function tipFor(d) {
 }
 
 function popupHtml(d) {
-  const srcTxt = d.src === 'faostat'
-    ? 'FAOSTAT 2023 — USDA لا ينشر استهلاكاً قُطرياً لدول الاتحاد الأوروبي'
-    : 'USDA PSD — موسم 2023/24';
+  const srcTxt = 'USDA PSD — موسم ' + seasonLabel(CUR_YEAR);
   const n = DATA.filter(x => x.p != null).length;
   if (d.p == null) return `<div class="pop"><h3>🌾 ${esc(d.name)}</h3>
-    <div class="pop-sub">لا توجد بيانات قمح قُطرية لهذه الدولة في USDA PSD لموسم 2023/24</div>
+    <div class="pop-sub">لا توجد بيانات ${cropName()} قُطرية لهذه الدولة في USDA PSD لموسم ${seasonLabel(CUR_YEAR)}</div>
     <p style="font-size:12px;line-height:1.7;margin:4px 0">تُعرض رمادية بدل تقدير رقم. لو عندك أرقامها، ارفعها من تبويب «البيانات».</p></div>`;
   let rows = `<tr><td>📊 الإنتاج</td><td>${d.p == null ? '—' : fmt(d.p) + ' مليون طن'}</td></tr>`;
   if (d.share != null) rows += `<tr><td>🌐 حصة من العالم</td><td>${fmt(d.share, 1)}%</td></tr>`;
@@ -657,13 +748,13 @@ function buildGeo() {
 
 function renderLegend() {
   const m = METRICS[metric], b = BREAKS[metric] || [], ramp = metric === 'selfsuff' ? RAMP_SS : RAMP_C;
-  const fb = v => fmt(v, Math.abs(v) >= 10 ? 0 : 1);
+  const fb = v => fmt(v, Math.abs(v) >= 10 ? 0 : (Math.abs(v) >= 1 ? 1 : 2));
   let h = `<div class="cap">${m.label} (${m.unit})</div>`;
   for (let i = 0; i < ramp.length; i++) {
     let lab;
     if (!b.length) lab = '—';
     else if (i === 0) lab = 'أقل من ' + fb(b[0]);
-    else if (i === ramp.length - 1) lab = 'أكثر من ' + fb(b[b.length - 1]) + (metric === 'selfsuff' ? ' (مُصدِّر)' : '');
+    else if (i === ramp.length - 1) lab = 'أكثر من ' + fb(b[b.length - 1]);
     else lab = fb(b[i - 1]) + ' – ' + fb(b[i]);
     h += `<div class="row"><span class="sw" style="background:${ramp[i]}"></span><span>${lab}</span></div>`;
   }
@@ -748,14 +839,14 @@ function openTab(id) {
 $$('.tab-btn').forEach(b => b.onclick = () => openTab(b.dataset.tab));
 
 function renderOverview() {
-  const by = [...DATA].sort((a, b) => b.p - a.p), top = by[0];
+  const by = DATA.filter(keepRow).sort((a, b) => b.p - a.p), top = by[0];
   const top3 = by.slice(0, 3), top3s = top3.reduce((s, d) => s + d.p, 0) / WORLD * 100;
   const hiY = DATA.filter(d => d.a >= 1).sort((a, b) => b.y - a.y)[0];
   const arabShare = T.arabP / WORLD * 100;
   const arabSS = T.arabSS;
 
   let h = '<div class="cards">' +
-    `<div class="card"><div class="t">🌍 الإنتاج العالمي</div><div class="n">${fmt(WORLD, 0)}M</div><div class="s">مليون طن — مجموع الدول المدرجة ${fmt(T.sumP, 0)}M (${fmt(T.sumP / WORLD * 100, 0)}%)</div></div>` +
+    `<div class="card"><div class="t">🌍 الإنتاج العالمي</div><div class="n">${fmt(WORLD, 0)}</div><div class="s">مليون طن — مجموع الصفوف المحمّلة لموسم ${seasonLabel(CUR_YEAR)}</div></div>` +
     `<div class="card"><div class="t">🏆 أكبر منتج</div><div class="n">${esc(top.name)}</div><div class="s">${fmt(top.p)} مليون طن</div></div>` +
     `<div class="card"><div class="t">⚡ متوسط الإنتاجية (مرجّح)</div><div class="n">${fmt(T.avgY, 1)}</div><div class="s">طن/هكتار — الدول المدرجة</div></div>` +
     `<div class="card"><div class="t">🥇 الأعلى إنتاجية (مساحة ≥ 1M)</div><div class="n">${hiY ? esc(hiY.name) : '—'}</div><div class="s">${hiY ? fmt(hiY.y, 1) + ' طن/هكتار' : ''}</div></div>` +
@@ -764,12 +855,12 @@ function renderOverview() {
     '</div>';
 
   const ins = [];
-  ins.push(`🔎 أكبر 3 منتجين (${top3.map(d => esc(d.name)).join('، ')}) بينتجوا ≈ <b>${fmt(top3s, 0)}%</b> من قمح العالم — يعني السوق شديد التركّز وأي أزمة عندهم بتهز الأسعار.`);
+  ins.push(`🔎 أكبر 3 منتجين (${top3.map(d => esc(d.name)).join('، ')}) بينتجوا ≈ <b>${fmt(top3s, 0)}%</b> من ${cropName()} العالم — يعني السوق شديد التركّز وأي أزمة عندهم بتهز الأسعار.`);
   const egy = DATA.find(d => d.name === 'مصر');
   if (egy && T.avgY) ins.push(`🇪🇬 إنتاجية مصر ≈ <b>${fmt(egy.y, 1)}</b> طن/هكتار — ${egy.y >= T.avgY ? 'أعلى' : 'أقل'} من متوسط الدول المدرجة بنحو ${fmt(Math.abs(egy.y / T.avgY - 1) * 100, 0)}%.${egy.ss != null ? ' لكن الاكتفاء الذاتي ≈ <b>' + fmt(egy.ss, 0) + '%</b> فقط، فالمشكلة في المساحة والاستهلاك أكثر منها في الإنتاجية.' : ''}`);
-  const weak = DATA.filter(d => d.arab && d.ss != null).sort((a, b) => a.ss - b.ss).slice(0, 3);
+  const weak = DATA.filter(d => d.arab && d.ss != null && keepRow(d)).sort((a, b) => a.ss - b.ss).slice(0, 3);
   if (weak.length) ins.push(`⚠️ أضعف اكتفاء ذاتي عربي (حسب التقديرات): ${weak.map(d => esc(d.name) + ' ' + fmt(d.ss, 0) + '%').join('، ')}.`);
-  if (T.arabImp) ins.push(`💵 واردات القمح العربية ≈ <b>${fmt(T.arabImp)}</b> مليون طن ≈ <b>$${fmt(T.arabImp * price / 1000, 1)}</b> مليار سنوياً بسعر افتراضي $${fmt(price, 0)}/طن (السعر قابل للتعديل).`);
+  if (T.arabImp) ins.push(`💵 واردات ${cropName()} العربية ≈ <b>${fmt(T.arabImp)}</b> مليون طن ≈ <b>$${fmt(T.arabImp * price / 1000, 1)}</b> مليار سنوياً بسعر افتراضي $${fmt(price, 0)}/طن (السعر قابل للتعديل).`);
   h += ins.map(t => `<div class="insight">${t}</div>`).join('');
   $('#overview').innerHTML = h;
   $('#badge-count').textContent = '🌐 ' + DATA.length + ' دولة';
@@ -777,10 +868,10 @@ function renderOverview() {
 
 function renderRanking() {
   const ss = metric === 'selfsuff', m = METRICS[metric];
-  let arr = DATA.filter(d => m.val(d) != null);
+  let arr = DATA.filter(d => m.val(d) != null && keepRow(d));
   arr = ss ? arr.sort((a, b) => a.ss - b.ss) : arr.sort((a, b) => m.val(b) - m.val(a));
   const max = Math.max(...arr.map(d => m.val(d)), 1e-9);
-  $('#rank-title').textContent = ss ? 'الترتيب من الأضعف اكتفاءً ذاتياً (الدول المتاح بياناتها فقط)' : `الترتيب حسب ${m.label} (${m.unit}) — اضغط على دولة لعرضها`;
+  $('#rank-title').textContent = (ss ? 'الترتيب من الأضعف اكتفاءً ذاتياً (الدول المتاح بياناتها فقط)' : `الترتيب حسب ${m.label} (${m.unit}) — اضغط على دولة لعرضها`) + (EXCL_AGG && DATA.some(d => d.agg) ? ' • التجميعات (الاتحاد الأوروبي) مستبعدة' : '');
   $('#rank-list').innerHTML = arr.map((d, i) => {
     const v = m.val(d), w = ss ? Math.min(v, 100) : v / max * 100, c = ss ? ssColor(v) : lerp(RAMP_SEQ, tOf(d));
     return `<div class="rank-row" data-id="${d.id}"><b>${i + 1}</b><span class="nm">${esc(d.name)}</span><div class="bar"><i style="width:${w}%;background:${c}"></i></div><span class="val">${fmt(v)}${ss ? '%' : ''}</span></div>`;
@@ -921,7 +1012,7 @@ $('#btn-export').onclick = () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'wheat-data.csv';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
-$('#btn-reset').onclick = () => { WORLD = DEFAULT_WORLD; loadRows(DEFAULT_ROWS); rebuild(); $('#data-msg').textContent = '↺ تمت استعادة البيانات الافتراضية.'; };
+$('#btn-reset').onclick = () => { WORLD = worldTotal(CUR_CROP, CUR_YEAR); loadRows(rowsFor(CUR_CROP, CUR_YEAR)); rebuild(); $('#data-msg').textContent = '↺ تمت استعادة البيانات الافتراضية.'; };
 $('#world-total').addEventListener('input', function () {
   const v = parseFloat(this.value); if (!(v > 0)) return; WORLD = v; compute(); renderOverview(); if (chShare) renderCharts();
 });
@@ -974,7 +1065,7 @@ function addMsg(html, user) {
 }
 
 function infoReply(d) {
-  let s = `🌾 ${B('إنتاج القمح في ' + d.name)}\n\n📊 الإنتاج: ${fmt(d.p)} مليون طن (${fmt(d.share, 1)}% من العالم)\n🥇 الترتيب: ${d.rank} من ${DATA.filter(x => x.p != null).length}\n🌱 المساحة: ${fmt(d.a)} مليون هكتار\n⚡ الإنتاجية: ${fmt(d.y, 1)} طن/هكتار`;
+  let s = `🌾 ${B('إنتاج ' + cropName() + ' في ' + d.name)}\n\n📊 الإنتاج: ${fmt(d.p)} مليون طن (${fmt(d.share, 1)}% من العالم)\n🥇 الترتيب: ${d.rank} من ${DATA.filter(x => x.p != null).length}\n🌱 المساحة: ${fmt(d.a)} مليون هكتار\n⚡ الإنتاجية: ${fmt(d.y, 1)} طن/هكتار`;
   if (d.ss != null) s += `\n🛡️ الاكتفاء الذاتي: ${fmt(d.ss, 0)}% — فجوة ${fmt(Math.max(0, d.cons - d.p))} مليون طن`;
   s += '\n\n(المصدر: USDA PSD، موسم 2023/24)';
   return s;
@@ -1002,7 +1093,7 @@ function topReply(t, N) {
 }
 function arabReply() {
   const arr = DATA.filter(d => d.arab).sort((a, b) => b.p - a.p);
-  return `🌍 ${B('القمح في الدول العربية')}\n\n` + arr.map(d => `• ${B(d.name)}: ${fmt(d.p)} مليون طن` + (d.ss != null ? ` (اكتفاء ${fmt(d.ss, 0)}%)` : '')).join('\n') +
+  return `🌍 ${B(cropName() + ' في الدول العربية')}\n\n` + arr.map(d => `• ${B(d.name)}: ${fmt(d.p)} مليون طن` + (d.ss != null ? ` (اكتفاء ${fmt(d.ss, 0)}%)` : '')).join('\n') +
     `\n\n📊 الإجمالي: ${B(fmt(T.arabP) + ' مليون طن')} ≈ ${fmt(T.arabP / WORLD * 100, 1)}% من العالم` +
     (T.arabCons ? `\n🚢 فجوة الاستيراد (المتاح بياناتها): ≈ ${fmt(T.arabGap)} مليون طن ≈ $${fmt(T.arabGap * price / 1000, 1)} مليار سنوياً` : '');
 }
@@ -1045,7 +1136,7 @@ function reply(q) {
   if (d0) { focusCountry(d0); return infoReply(d0); }
   if (has('احصاء', 'احصائيات', 'ملخص', 'اجمالي', 'العالم', 'عالمي')) {
     const top = [...DATA].sort((a, b) => b.p - a.p);
-    return `📊 ${B('ملخص القمح (موسم 2023/24 تقريباً)')}\n\n🌍 إنتاج العالم: ≈ ${fmt(WORLD, 0)} مليون طن\n🏆 الأكبر: ${B(top[0].name)} (${fmt(top[0].p)}) ثم ${esc(top[1].name)} (${fmt(top[1].p)})\n⚡ متوسط الإنتاجية: ${fmt(T.avgY, 1)} طن/هكتار\n🌾 العالم العربي: ${fmt(T.arabP)} مليون طن (${fmt(T.arabP / WORLD * 100, 1)}%)`;
+    return `📊 ${B('ملخص ' + cropName() + ' (موسم ' + seasonLabel(CUR_YEAR) + ')')}\n\n🌍 إنتاج العالم: ≈ ${fmt(WORLD, 0)} مليون طن\n🏆 الأكبر: ${B(top[0].name)} (${fmt(top[0].p)}) ثم ${esc(top[1].name)} (${fmt(top[1].p)})\n⚡ متوسط الإنتاجية: ${fmt(T.avgY, 1)} طن/هكتار\n🌾 العالم العربي: ${fmt(T.arabP)} مليون طن (${fmt(T.arabP / WORLD * 100, 1)}%)`;
   }
   return HELP;
 }
@@ -1082,13 +1173,25 @@ function rebuild() {
   if (active === 'tab-charts') renderCharts();
 }
 
-loadRows(DEFAULT_ROWS);
-rebuild();
+$('#sel-crop').innerHTML = MD.crops.map(c => `<option value="${c.id}">${esc(c.ar)}</option>`).join('');
+$('#sel-year').innerHTML = MD.years.slice().reverse().map(y => `<option value="${y}">${seasonLabel(y)}</option>`).join('');
+function setCropYear(crop, year) {
+  CUR_CROP = crop; CUR_YEAR = year;
+  WORLD = worldTotal(crop, year);
+  loadRows(rowsFor(crop, year));
+  $('#sel-crop').value = crop; $('#sel-year').value = String(year);
+  $('#badge-season').textContent = seasonLabel(year);
+  const cs = $('#credit-src'); if (cs) cs.textContent = 'البيانات: USDA PSD — ' + cropName() + ' ' + seasonLabel(year);
+  rebuild();
+}
+$('#sel-crop').onchange = e => setCropYear(e.target.value, CUR_YEAR);
+$('#sel-year').onchange = e => setCropYear(CUR_CROP, +e.target.value);
+setCropYear('wheat', 2024);
 
 setSide(!isMobile());
 setChat(false);
 
-window.__wheat = { focus: n => { const d = DATA.find(x => x.name === n); if (d) focusCountry(d); }, tab: openTab, ask: q => { setChat(true); ask(q); } };
+window.__wheat = { focus: n => { const d = DATA.find(x => x.name === n); if (d) focusCountry(d); }, tab: openTab, ask: q => { setChat(true); ask(q); }, set: setCropYear, analyst: q => ANALYST.answer(q, { crop: CUR_CROP, year: CUR_YEAR }) };
 
 (function () {
   const h = (location.hash || '').replace('#', '');
@@ -1099,7 +1202,72 @@ setTimeout(() => {
   map.invalidateSize();
   if (isMobile()) map.fitBounds(WORLD_BOUNDS); else map.setView([20, 32], 2);
 }, 200);
-console.log('✅ تم تحميل ' + DATA.length + ' دولة');
+
+/* ============================ المحلل ============================ */
+const DEF_TEXT = {
+  ss: 'الاكتفاء الذاتي هنا = الإنتاج ÷ الاستهلاك المحلي × 100. فوق 150% بتظهر الدولة «مُصدِّر» بدل نسبة، لأنها بتصدّر فائض كبير عن استهلاكها.',
+  gap: 'الفجوة = الاستهلاك المحلي − الإنتاج (ومش بتقل عن صفر). الواردات اللي بتظهر في البطاقات أرقام USDA الفعلية، مش تقدير من الفجوة.',
+  pc: 'نصيب الفرد = الاستهلاك المحلي (مليون طن) ÷ عدد السكان (مليون نسمة)، فالنتيجة كجم للفرد في السنة. السكان من World Bank لنفس السنة.',
+  year: 'الموسم التسويقي في USDA بيمتد على سنتين، فـ2024/25 معناه من 2024 لـ2025. الصفحة بتستخدم سنة بداية الموسم في كل الحسابات والترتيب.',
+  src: 'كل رقم في الصفحة من USDA FAS PSD: الإنتاج، المساحة المحصودة، الإنتاجية، الاستهلاك المحلي (غذاء + أعلاف + استخدام صناعي)، الواردات، الصادرات، والمخزون. خمسة محاصيل من 2015/16 لـ2024/25، والسكان من World Bank. مفيش رقم محسوب برة الصفحة.'
+};
+let AN_CTX = null;
+function anDefText(q) { return ANALYST.defText(ANALYST.nz(q)); }
+function anChips(chips) {
+  return chips && chips.length ? '<div class="an-chips">' + chips.map(c => '<span class="' + (c.inh ? 'inh' : '') + '">' + esc(c.k) + ': ' + esc(c.v) + (c.inh ? ' · من السؤال السابق' : '') + '</span>').join('') + '</div>' : '';
+}
+function anRender(res, raw) {
+  const log = $('#an-log');
+  const qEl = document.createElement('div');
+  qEl.className = 'an-q'; qEl.textContent = raw; log.appendChild(qEl);
+  const box = document.createElement('div');
+  box.className = 'an-a';
+  let html = anChips(res.chips);
+  html += '<div class="an-text">' + (res.def ? anDefText(ANALYST.nz(raw)) : res.text) + '</div>';
+  if (res.chart) html += '<div class="an-chart">' + res.chart + '</div>';
+  if (res.follow && res.follow.length) html += '<div class="an-follow">' + res.follow.map(f => '<button>' + esc(f) + '</button>').join('') + '</div>';
+  box.innerHTML = html;
+  log.appendChild(box);
+  $$('.an-follow button', box).forEach(b => b.onclick = () => askAn(b.textContent));
+  log.scrollTop = log.scrollHeight;
+}
+function askAn(q) {
+  q = (q || '').trim(); if (!q) return;
+  let res;
+  try { res = ANALYST.answer(q, { crop: CUR_CROP, year: CUR_YEAR, prev: AN_CTX, exclAgg: EXCL_AGG }); }
+  catch (e) { console.error(e); res = { ok: false, chips: [], text: 'حصل خطأ في التحليل، جرّب صياغة تانية.', chart: '', follow: [] }; }
+  anRender(res, q);
+  if (res && res.slots) AN_CTX = res.slots;
+}
+function setAnMode(m) {
+  $$('.modes .mode').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  $('#pane-search').classList.toggle('hidden', m !== 'search');
+  $('#pane-analyst').classList.toggle('hidden', m !== 'analyst');
+  if (m === 'analyst' && !$('#an-log').childElementCount) {
+    const box = document.createElement('div');
+    box.className = 'an-a';
+    box.innerHTML = '<div class="an-text">المحلل بيقرأ سؤالك ويجاوب من بيانات الصفحة نفسها: 5 محاصيل، 10 مواسم، 140 دولة ومنطقة. بيوريك اللي فهمه فوق الإجابة، ولو مش فاهم بيعرض أقرب الأسئلة.</div>';
+    $('#an-log').appendChild(box);
+  }
+}
+$$('.modes .mode').forEach(b => b.onclick = () => setAnMode(b.dataset.mode));
+$$('.agg-toggle').forEach(cb => {
+  cb.checked = EXCL_AGG;
+  cb.onchange = () => {
+    EXCL_AGG = cb.checked;
+    $$('.agg-toggle').forEach(x => { x.checked = EXCL_AGG; });
+    renderRanking(); renderOverview();
+  };
+});
+$('#an-starters').innerHTML = ANALYST.starters.map(q => '<button>' + esc(q) + '</button>').join('');
+$$('#an-starters button').forEach(b => b.onclick = () => askAn(b.textContent));
+$('#an-go').onclick = () => { askAn($('#an-q').value); $('#an-q').value = ''; };
+$('#an-q').addEventListener('keydown', e => { if (e.key === 'Enter') { askAn($('#an-q').value); $('#an-q').value = ''; } });
+setAnMode('search');
+
+
+
+console.log('✅ تم تحميل ' + DATA.length + ' صف');
 })();
 </script>
 </body>
