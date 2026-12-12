@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-<title>نظام تحليل القمح الذكي | خريطة تفاعلية</title>
+<title>خريطة القمح والأمن الغذائي | تحليل تفاعلي</title>
+<meta name="description" content="خريطة تفاعلية لإنتاج القمح والأمن الغذائي في 51 دولة، مبنية على بيانات USDA PSD لموسم 2023/24: تظليل خرائطي، ترتيب المنتجين، فجوات الاستيراد، ومحاكاة سيناريوهات." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="خريطة القمح والأمن الغذائي" />
+<meta property="og:description" content="إنتاج القمح والاستهلاك والواردات وفجوات الاكتفاء في 51 دولة، موسم 2023/24 (USDA PSD)." />
+<meta property="og:locale" content="ar_EG" />
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
@@ -18,7 +23,7 @@ html,body{height:100%}
 body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;overflow:hidden;color:var(--ink);background:#0e1620}
 button,input,select{font-family:inherit}
 
-#map{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1;direction:ltr;background:#0e1620}
+#map{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1;direction:ltr;background:#e8edf2}
 .leaflet-container{font-family:inherit}
 .leaflet-popup-content,.leaflet-tooltip{direction:rtl;text-align:right;font-family:inherit}
 .leaflet-popup-content{margin:12px 14px}
@@ -48,7 +53,7 @@ button,input,select{font-family:inherit}
 .mini{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:13px}
 .mini:hover,.mini.on{background:var(--g1);color:#fff;border-color:var(--g1)}
 
-.sidebar{position:fixed;top:82px;right:12px;bottom:34px;width:344px;z-index:15;background:var(--panel);border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.sidebar{position:fixed;top:82px;right:12px;bottom:30px;width:344px;z-index:15;background:var(--panel);border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
 .tabs{display:flex;flex:none;overflow-x:auto;background:#f3f4f6;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab-btn{flex:1 0 auto;padding:10px 11px;border:0;border-bottom:3px solid transparent;background:transparent;cursor:pointer;font-size:12px;font-weight:700;white-space:nowrap;color:#374151}
@@ -81,6 +86,8 @@ h4{font-size:13px;margin:12px 0 6px}
 .chart-box.sm{height:230px}
 
 .tbl{width:100%;border-collapse:collapse;font-size:12px}
+#food-table{overflow-x:auto}
+@media (max-width:768px){#food-table .tbl{min-width:460px}}
 .tbl th{text-align:right;color:var(--muted);font-weight:600;padding:4px 3px;font-size:11px}
 .tbl td{padding:6px 3px;border-top:1px solid var(--line);vertical-align:middle}
 .tbl tr.clk{cursor:pointer}.tbl tr.clk:hover{background:#f9fafb}
@@ -103,7 +110,7 @@ input[type=range]{width:100%;accent-color:var(--g1)}
 details{margin-top:10px;font-size:12px}
 pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11px;margin-top:6px;text-align:left}
 
-.chat{position:fixed;left:12px;bottom:34px;width:360px;height:460px;max-height:calc(100vh - 310px);min-height:270px;z-index:16;background:#fff;border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.chat{position:fixed;left:320px;bottom:30px;width:360px;height:min(420px,calc(100vh - 380px));min-height:240px;z-index:16;background:#fff;border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
 .chat-header{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
 .chat-header .x{margin-inline-start:auto;background:transparent;border:0;color:#fff;font-size:16px;cursor:pointer}
 .chat-messages{flex:1;overflow-y:auto;padding:12px;background:#f8f9fa}
@@ -128,20 +135,63 @@ pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11p
 .pop-actions button{flex:1;padding:6px;border:0;border-radius:8px;background:var(--g1);color:#fff;cursor:pointer;font-size:12px}
 .tip{font-size:12px}
 
-#toast{position:fixed;bottom:44px;left:50%;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;z-index:50;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+#toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;z-index:50;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
+.leaflet-bottom.leaflet-right{bottom:26px}
+.leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.85)}
 #fatal{display:none;position:fixed;inset:0;z-index:99;background:#0e1620;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;line-height:2;font-size:15px}
 
+
+/* ---- classed legend ---- */
+.legend{margin-top:8px;display:flex;flex-direction:column;gap:3px}
+.legend .cap{font-size:11px;font-weight:700;color:var(--muted)}
+.legend .row{display:flex;align-items:center;gap:6px;font-size:11px;color:#374151}
+.legend .sw{width:15px;height:10px;border-radius:2px;border:1px solid rgba(0,0,0,.18);flex:none}
+.legend .row.no .sw{background:#e5e7eb}
+/* ---- credit bar ---- */
+.creditbar{position:fixed;left:0;right:0;bottom:0;height:26px;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:rgba(17,24,39,.78);color:#f3f4f6;font-size:11px;z-index:14;white-space:nowrap;overflow:hidden}
+.creditbar a{color:#f6c445;text-decoration:none}
+.creditbar a:hover{text-decoration:underline}
+.creditbar .dot{opacity:.6}
+/* ---- wide panel for charts ---- */
+.sidebar.wide{width:min(1040px,92vw)}
+.sidebar.wide .chart-box{height:225px}
+.sidebar.wide .chart-box.sm{height:205px}
+@media (min-width:901px){ body.wide-open .toolbar{display:none} }
+.prow{display:flex;align-items:center;gap:10px;margin:8px 0 4px;flex-wrap:wrap}
+.prow input{width:120px;padding:6px 8px;border:1px solid #d1d5db;border-radius:8px;text-align:center;font:inherit;background:#fff}
+/* ---- sources ---- */
+.tbl.src td{vertical-align:top;line-height:1.7;font-size:11.5px}
+.tbl.src a{color:var(--g1)}
+.formulas{font-size:12px;line-height:1.9;padding-inline-start:18px;margin-bottom:6px}
+@media (max-width:768px){
+  .seg{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{flex:1 0 auto;padding:6px 8px;font-size:11px;white-space:nowrap}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-top:6px}
+  .legend .cap{grid-column:1/-1;font-size:10px}
+  .legend .row{font-size:10px}
+  .legend .sw{width:12px;height:8px}
+  .tool-row{margin-top:6px}
+  .tool-row select{font-size:11px;padding:4px}
+  .mini{width:28px;height:28px;font-size:11px}
+  .creditbar{font-size:10px;gap:6px;height:24px;padding:0 6px}
+  .creditbar .dot,.creditbar span:last-child{display:none}
+  .sidebar{bottom:26px}.chat{bottom:26px}
+  .legend{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .legend .cap{width:100%}
+}
 @media (max-width:768px){
   .topbar{padding:8px 10px;gap:8px;top:8px;left:8px;right:8px}
   .brand small,.badges{display:none}
   .brand h1{font-size:13px}
   .search{max-width:none}
   .toolbar{top:66px;left:8px;right:8px;width:auto;padding:8px 10px}
-  .legend-bar,.legend-lbl,.tl-title{display:none}
+  .tl-title{display:none}
   .seg{grid-template-columns:repeat(4,1fr)}
   .seg button{font-size:11px;padding:6px 2px}
-  .sidebar,.chat{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:54vh;max-height:none}
+  .sidebar,.chat{left:8px;right:8px;top:auto;bottom:26px;width:auto;height:54vh;max-height:none}
 }
 </style>
 </head>
@@ -154,17 +204,17 @@ pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11p
 <header class="topbar">
   <div class="brand">
     <span style="font-size:28px">🌾</span>
-    <div><h1>نظام تحليل القمح الذكي</h1><small>خريطة تفاعلية • أمن غذائي • محاكاة سيناريوهات</small></div>
+    <div><h1>خريطة القمح والأمن الغذائي</h1><small>بيانات USDA لموسم 2023/24 • أمن غذائي • محاكاة سيناريوهات</small></div>
   </div>
   <div class="search">
     <i class="fas fa-search"></i>
     <input id="search" list="country-list" placeholder="ابحث عن دولة..." autocomplete="off" />
     <datalist id="country-list"></datalist>
   </div>
-  <div class="badges"><span id="badge-count">—</span><span>موسم 2023/24 (تقديري)</span></div>
+  <div class="badges"><span id="badge-count">—</span><span>موسم 2023/24</span></div>
   <div class="top-actions">
     <button class="icon-btn" id="btn-side" title="اللوحة الجانبية"><i class="fas fa-chart-bar"></i></button>
-    <button class="icon-btn" id="btn-chat" title="المساعد الذكي"><i class="fas fa-robot"></i></button>
+    <button class="icon-btn" id="btn-chat" title="بحث سريع في البيانات"><i class="fas fa-magnifying-glass"></i></button>
   </div>
 </header>
 
@@ -175,18 +225,20 @@ pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11p
     <button data-m="area">📐 المساحة</button>
     <button data-m="yield">⚡ الإنتاجية</button>
     <button data-m="selfsuff">🛡️ الاكتفاء</button>
+    <button data-m="imports">🚢 الواردات</button>
   </div>
-  <div class="legend-bar" id="legend-bar"></div>
-  <div class="legend-lbl"><span id="lg-min"></span><span id="lg-unit"></span><span id="lg-max"></span></div>
+  <div id="legend" class="legend"></div>
   <div class="tool-row">
     <select id="basemap" title="نوع الخريطة">
     
+      <option value="light">🗺️ خريطة فاتحة</option>
       <option value="sat">🛰️ قمر صناعي</option>
+      <option value="dark">🌙 داكنة</option>
       <option value="osm">🗺️ خريطة عادية (OSM)</option>
       <option value="terrain">⛰️ تضاريس</option>
       <option value="topo">🗻 طبوغرافية</option>
       <option value="humanitarian">🆘 إنسانية (OSM HOT)</option>
-      <option value="voyager">🧭 Voyager</option>
+      <option value="street">🏙️ خريطة شوارع</option>
     </select>
     <button class="mini" id="b-zin" title="تكبير"><i class="fas fa-plus"></i></button>
     <button class="mini" id="b-zout" title="تصغير"><i class="fas fa-minus"></i></button>
@@ -203,6 +255,7 @@ pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11p
     <button class="tab-btn" data-tab="food">🛡️ الأمن الغذائي</button>
     <button class="tab-btn" data-tab="sim">🧪 محاكاة</button>
     <button class="tab-btn" data-tab="data">🗂️ البيانات</button>
+    <button class="tab-btn" data-tab="sources">📚 المصادر</button>
   </div>
   <div class="tab-content">
     <div id="tab-overview" class="tab-pane active"><div id="overview"></div></div>
@@ -220,9 +273,8 @@ pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11p
     </div>
 
     <div id="tab-food" class="tab-pane">
-      <p class="hint">الاكتفاء الذاتي = الإنتاج ÷ الاستهلاك. الاستهلاك = السكان × نصيب الفرد (تقديرات تقريبية قابلة للتعديل من تبويب «البيانات»). اضغط على أي دولة لعرضها على الخريطة.</p>
-      <label class="f">سعر الطن المستورد (دولار) — افتراض قابل للتعديل</label>
-      <input class="full" type="number" id="price-food" min="0" step="10" />
+      <p class="hint">الاكتفاء الذاتي = الإنتاج ÷ الاستهلاك المحلي (من USDA PSD، ويشمل الغذاء والأعلاف والاستخدام الصناعي). اضغط على أي دولة لعرضها على الخريطة.</p>
+      <div class="prow"><label class="f" style="margin:0">سعر الطن المستورد (دولار) — افتراض قابل للتعديل</label><input type="number" id="price-food" min="0" step="10" /></div>
       <div class="chart-box sm" style="margin-top:12px"><canvas id="chart-food"></canvas></div>
       <div id="food-table"></div>
     </div>
@@ -249,8 +301,37 @@ pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11p
       <div id="sim-out"></div>
     </div>
 
+    <div id="tab-sources" class="tab-pane">
+      <p class="hint">كل رقم في الموقع له مصدر مسمّى. آخر تحديث للبيانات: <b>12 ديسمبر 2026</b>.</p>
+      <table class="tbl src">
+        <tr><th>المؤشر</th><th>المصدر والسنة</th></tr>
+        <tr><td>الإنتاج، المساحة المحصودة، الإنتاجية، الاستهلاك المحلي (غذاء + أعلاف + استخدام صناعي)، الواردات، الصادرات</td>
+            <td>USDA FAS — Production, Supply and Distribution (PSD)، قمح، موسم 2023/24، آخر مراجعة شهرية.
+            <a href="https://apps.fas.usda.gov/psdonline/app/index.html" target="_blank" rel="noopener">psdonline</a></td></tr>
+        <tr><td>الإنتاج والإنتاجية لفرنسا وألمانيا وإسبانيا وإيطاليا وبولندا ورومانيا</td>
+            <td>FAOSTAT سنة 2023، عبر <a href="https://ourworldindata.org/grapher/wheat-production" target="_blank" rel="noopener">Our World in Data</a>.
+            USDA ينشر الاتحاد الأوروبي كتجميع واحد، فالمساحة لهذه الدول محسوبة = الإنتاج ÷ الإنتاجية، والاستهلاك القطري غير متاح.</td></tr>
+        <tr><td>حدود الدول</td><td>Natural Earth، admin 0 countries، مقياس 1:110 مليون</td></tr>
+        <tr><td>الخرائط الأساسية</td><td>Esri Gray Canvas وWorld Imagery، وOpenStreetMap وOpenTopoMap</td></tr>
+      </table>
+
+      <h4>الصيغ</h4>
+      <ul class="formulas">
+        <li><b>الاكتفاء الذاتي</b> = الإنتاج ÷ الاستهلاك المحلي × 100. فوق 150% يُعرض «مُصدِّر» بدل نسبة.</li>
+        <li><b>الفجوة</b> = الاستهلاك − الإنتاج (لا تقل عن صفر)، والواردات المعروضة هي أرقام USDA الفعلية لا تقدير.</li>
+        <li><b>فاتورة الاستيراد</b> = الواردات × سعر الطن. السعر <b>افتراض</b> افتراضي 260 دولار/طن وقابل للتعديل، وليس من المصدر.</li>
+        <li><b>الإنتاجية</b> = الإنتاج ÷ المساحة المحصودة.</li>
+      </ul>
+
+      <h4>حدود البيانات</h4>
+      <p class="hint">41 دولة من 51 تأتي من USDA PSD. ست دول أوروبية من FAOSTAT بدون استهلاك قطري، فلا يظهر لها اكتفاء ذاتي.
+      أربع دول (فلسطين، قطر، جيبوتي، جزر القمر) لا توجد لها بيانات قمح في USDA، وتُعرض رمادية بدل تقدير رقم.</p>
+      <p class="hint">إجمالي العالم المعروض = مجموع الدول في USDA PSD لموسم 2023/24.</p>
+      <p class="hint">إعداد: <b>عمار محمد</b> — <a href="https://github.com/ammarmohmaeda" target="_blank" rel="noopener">GitHub</a> — <a href="https://www.linkedin.com/in/ammar-mohamed-4aa576218" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+
     <div id="tab-data" class="tab-pane">
-      <p class="hint">⚠️ الأرقام المعروضة <b>تقريبية</b> (موسم 2023/24 تقريباً) مبنية على تقارير FAO وUSDA بالتقريب. للاستخدام الرسمي أو الأكاديمي استبدلها ببياناتك من FAOSTAT أو USDA.</p>
+      <p class="hint">البيانات الافتراضية من USDA PSD لموسم 2023/24 (التفاصيل في تبويب «المصادر»). تقدر تستبدلها بملف CSV بتاعك، وترجّع الافتراضي في أي وقت.</p>
       <label class="f">إجمالي إنتاج العالم (مليون طن)</label>
       <input class="full" type="number" id="world-total" min="1" step="1" />
       <div>
@@ -262,24 +343,33 @@ pre{background:#f3f4f6;padding:8px;border-radius:8px;overflow:auto;font-size:11p
       <div id="data-msg"></div>
       <details>
         <summary>صيغة ملف CSV المطلوبة</summary>
-<pre dir="ltr">country,lat,lng,production,area,arab,pop,kg
-مصر,30.5,31,9.8,1.4,1,107,180
-الصين,34.5,113,140,23.6,0,,
+<pre dir="ltr">country,lat,lng,production,area,consumption,imports,arab
+مصر,30.5,31,8.87,1.35,20.5,12.44,1
+الصين,35,105,136.6,23.6,153.5,13.6,0
 
-production = مليون طن
-area       = مليون هكتار
-arab       = 1 لو دولة عربية (اختياري)
-pop        = السكان بالمليون (اختياري)
-kg         = استهلاك الفرد كجم/سنة (اختياري)</pre>
+production  = مليون طن
+area        = مليون هكتار
+consumption = الاستهلاك المحلي (مليون طن، اختياري)
+imports     = الواردات (مليون طن، اختياري)
+arab        = 1 لو دولة عربية (اختياري)</pre>
       </details>
     </div>
   </div>
 </aside>
 
+<div class="creditbar">
+  <span>إعداد <b>عمار محمد</b></span>
+  <a href="https://github.com/ammarmohmaeda" target="_blank" rel="noopener">GitHub</a>
+  <span class="dot">•</span>
+  <a href="https://www.linkedin.com/in/ammar-mohamed-4aa576218" target="_blank" rel="noopener">LinkedIn</a>
+  <span class="dot">•</span>
+  <span>البيانات: USDA PSD — موسم 2023/24</span>
+</div>
+
 <section class="chat" id="chat">
   <div class="chat-header">
-    <i class="fas fa-robot" style="font-size:20px"></i>
-    <div><strong>المساعد الذكي</strong><div style="font-size:10px;opacity:.85">يجاوب من البيانات المعروضة</div></div>
+    <i class="fas fa-magnifying-glass" style="font-size:20px"></i>
+    <div><strong>بحث سريع في البيانات</strong><div style="font-size:10px;opacity:.85">بحث بالكلمات المفتاحية — مش نموذج ذكاء اصطناعي</div></div>
     <button class="x" id="chat-close" title="إغلاق">✕</button>
   </div>
   <div class="chat-messages" id="chat-messages">
@@ -300,6 +390,8 @@ kg         = استهلاك الفرد كجم/سنة (اختياري)</pre>
   </div>
 </section>
 
+<script src="data.js"></script>
+<script src="world.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 
@@ -327,61 +419,10 @@ let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3800); }
 
 /* ============================ البيانات الافتراضية ============================ */
-const DEFAULT_WORLD = 780;
-
-const DEFAULT_ROWS = [
-  ['الصين', 35.0, 105.0, 136.0, 23.5, 0, 1412, 75],
-  ['الهند', 22.0, 79.0, 110.0, 31.5, 0, 1428, 62],
-  ['روسيا', 55.0, 40.0, 92.0, 28.0, 0, 144, 130],
-  ['الولايات المتحدة', 39.0, -98.0, 49.0, 16.5, 0, 335, 100],
-  ['فرنسا', 47.0, 2.0, 35.0, 5.0, 0, 68, 130],
-  ['كندا', 56.0, -106.0, 32.0, 10.5, 0, 39, 100],
-  ['أوكرانيا', 49.0, 32.0, 22.0, 6.5, 0, 36, 130],
-  ['باكستان', 30.0, 70.0, 27.0, 9.0, 0, 240, 120],
-  ['ألمانيا', 51.0, 10.0, 22.0, 3.0, 0, 84, 100],
-  ['تركيا', 39.0, 35.0, 21.0, 7.5, 0, 85, 180],
-  ['الأرجنتين', -35.0, -63.0, 18.0, 6.5, 0, 46, 130],
-  ['أستراليا', -27.0, 133.0, 32.0, 13.0, 0, 26, 100],
-  ['المملكة المتحدة', 54.0, -2.0, 14.0, 1.8, 0, 68, 100],
-  ['إيران', 32.0, 53.0, 14.0, 6.5, 0, 89, 160],
-  ['مصر', 30.5, 31.0, 9.8, 1.4, 1, 107, 180],
-  ['السعودية', 24.0, 45.0, 0.6, 0.3, 1, 36, 130],
-  ['الجزائر', 28.0, 2.0, 3.5, 1.8, 1, 45, 200],
-  ['المغرب', 32.0, -6.0, 4.0, 2.5, 1, 37, 200],
-  ['تونس', 34.0, 9.0, 1.1, 0.6, 1, 12, 200],
-  ['ليبيا', 27.0, 17.0, 0.2, 0.15, 1, 7, 180],
-  ['سوريا', 35.0, 38.0, 2.5, 1.5, 1, 22, 180],
-  ['العراق', 33.0, 44.0, 2.5, 1.5, 1, 43, 180],
-  ['الأردن', 31.0, 36.0, 0.05, 0.03, 1, 11, 180],
-  ['لبنان', 34.0, 36.0, 0.1, 0.06, 1, 5, 150],
-  ['فلسطين', 32.0, 35.0, 0.02, 0.02, 1, 5, 150],
-  ['الكويت', 29.0, 47.0, 0.01, 0.005, 1, 4, 150],
-  ['الإمارات', 24.0, 54.0, 0.01, 0.005, 1, 10, 150],
-  ['قطر', 25.0, 51.0, 0.005, 0.002, 1, 3, 150],
-  ['عمان', 21.0, 57.0, 0.005, 0.003, 1, 5, 150],
-  ['البحرين', 26.0, 50.0, 0.001, 0.001, 1, 1.5, 150],
-  ['اليمن', 15.0, 48.0, 0.3, 0.25, 1, 33, 150],
-  ['السودان', 15.0, 30.0, 0.9, 0.7, 1, 46, 150],
-  ['موريتانيا', 20.0, -10.0, 0.02, 0.02, 1, 4, 150],
-  ['الصومال', 5.0, 46.0, 0.01, 0.01, 1, 17, 150],
-  ['جيبوتي', 11.0, 43.0, 0.001, 0.001, 1, 1, 150],
-  ['جزر القمر', -12.0, 44.0, 0.001, 0.001, 1, 0.9, 150],
-  ['إسبانيا', 40.0, -4.0, 6.0, 2.0, 0, 47, 130],
-  ['إيطاليا', 42.0, 12.0, 8.0, 1.7, 0, 59, 150],
-  ['رومانيا', 45.0, 25.0, 9.0, 2.2, 0, 19, 150],
-  ['بولندا', 52.0, 20.0, 12.0, 2.5, 0, 38, 130],
-  ['كازاخستان', 48.0, 68.0, 17.0, 12.0, 0, 19, 150],
-  ['إثيوبيا', 9.0, 40.0, 5.0, 1.8, 0, 123, 60],
-  ['جنوب أفريقيا', -30.0, 22.0, 2.0, 0.9, 0, 60, 90],
-  ['البرازيل', -15.0, -47.0, 8.0, 2.5, 0, 215, 60],
-  ['المكسيك', 23.0, -102.0, 3.5, 1.8, 0, 128, 90],
-  ['اليابان', 36.0, 138.0, 1.0, 0.25, 0, 125, 60],
-  ['كوريا الجنوبية', 36.0, 128.0, 0.03, 0.01, 0, 52, 60],
-  ['نيجيريا', 9.0, 8.0, 0.1, 0.1, 0, 218, 60],
-  ['بنغلاديش', 24.0, 90.0, 1.1, 0.4, 0, 170, 60],
-  ['نيبال', 28.0, 84.0, 2.0, 0.8, 0, 30, 80],
-  ['أوزبكستان', 41.0, 64.0, 6.5, 1.8, 0, 35, 180]
-];
+const WHEAT = window.WHEAT || { world: 780, rows: [] };
+const DEFAULT_WORLD = WHEAT.world || 780;
+const DEFAULT_ROWS = WHEAT.rows || [];
+const DATA_UPDATED = WHEAT.updated || '';
 
 const ALIASES = {
   'مصر': ['مصر', 'egypt', 'المصرية'],
@@ -424,47 +465,65 @@ const ALIASES = {
   'أوزبكستان': ['أوزبكستان', 'uzbekistan']
 };
 
-let DATA = [], WORLD = DEFAULT_WORLD, T = {}, RANGE = {}, price = 260;
+let DATA = [], WORLD = DEFAULT_WORLD, T = {}, RANGE = {}, BREAKS = {}, price = 260;
 let metric = 'production';
 
 function loadRows(rows) {
-  DATA = rows.map((r) => Array.isArray(r)
-    ? { name: r[0], lat: r[1], lng: r[2], p: r[3], a: r[4], arab: !!r[5], pop: r[6] || null, kg: r[7] || null }
+  DATA = rows.map(r => Array.isArray(r)
+    ? { name: r[0], en: r[1], iso: r[2], lat: r[3], lng: r[4], arab: !!r[5],
+        p: r[6], a: r[7], cons: r[8], imp: r[9], exp: r[10], feed: r[11], fsi: r[12], src: r[13] || 'none' }
     : r);
   DATA.forEach((d, i) => { d.id = i; });
 }
 
+function computeBreaks() {
+  const q = (arr, n) => {
+    const v = arr.filter(x => x != null && !isNaN(x)).sort((a, b) => a - b);
+    if (!v.length) return [];
+    const out = [];
+    for (let i = 1; i < n; i++) out.push(+v[Math.floor(i * v.length / n)].toFixed(3));
+    return out;
+  };
+  BREAKS = {
+    production: q(DATA.map(d => d.p), 6),
+    area: q(DATA.map(d => d.a), 6),
+    yield: q(DATA.map(d => d.y), 6),
+    imports: q(DATA.map(d => d.imp), 6),
+    selfsuff: [25, 50, 75, 100]
+  };
+}
+
 function compute() {
   DATA.forEach(d => {
-    d.y = d.a > 0 ? d.p / d.a : 0;
-    d.cons = (d.pop > 0 && d.kg > 0) ? d.pop * d.kg / 1000 : null;
-    d.ss = d.cons ? d.p / d.cons * 100 : null;
-    d.share = d.p / WORLD * 100;
+    d.y = (d.a > 0 && d.p != null) ? d.p / d.a : null;
+    d.ss = (d.cons > 0 && d.p != null) ? d.p / d.cons * 100 : null;
+    d.gap = (d.cons != null && d.p != null) ? Math.max(0, d.cons - d.p) : null;
+    d.share = (d.p != null && WORLD > 0) ? d.p / WORLD * 100 : null;
   });
-  [...DATA].sort((a, b) => b.p - a.p).forEach((d, i) => { d.rank = i + 1; });
+  [...DATA].filter(d => d.p != null).sort((a, b) => b.p - a.p).forEach((d, i) => { d.rank = i + 1; });
+  computeBreaks();
 
   const vals = f => DATA.map(f).filter(v => v != null && !isNaN(v));
-  const mm = a => ({ min: Math.min(...a), max: Math.max(...a) });
-  RANGE = {
-    production: mm(vals(d => d.p)), area: mm(vals(d => d.a)),
-    yield: mm(vals(d => d.a > 0 ? d.y : null)), selfsuff: { min: 0, max: 100 },
-    cons: Math.max(...vals(d => d.cons), 0.001)
-  };
+  const sum = a => a.reduce((s, v) => s + (v || 0), 0);
+  const mx = (f) => Math.max(...vals(f), 0.001);
+  RANGE = { production: { min: 0, max: mx(d => d.p) }, area: { min: 0, max: mx(d => d.a) },
+            yield: { min: 0, max: mx(d => d.y) }, selfsuff: { min: 0, max: 150 }, imports: { min: 0, max: mx(d => d.imp) } };
 
-  const sum = a => a.reduce((s, v) => s + v, 0);
-  const arab = DATA.filter(d => d.arab), arabC = arab.filter(d => d.cons);
+  const arab = DATA.filter(d => d.arab), arabC = arab.filter(d => d.cons != null && d.p != null);
   T = {
     sumP: sum(DATA.map(d => d.p)), sumA: sum(DATA.map(d => d.a)),
-    arabP: sum(arab.map(d => d.p)),
-    arabCons: sum(arabC.map(d => d.cons)), arabProdC: sum(arabC.map(d => d.p))
+    arabP: sum(arab.map(d => d.p)), arabImp: sum(arab.map(d => d.imp)),
+    arabCons: sum(arabC.map(d => d.cons)), arabProd: sum(arabC.map(d => d.p)),
+    arabGap: sum(arabC.map(d => Math.max(0, d.cons - d.p)))
   };
   T.avgY = T.sumA > 0 ? T.sumP / T.sumA : 0;
-  T.arabGap = Math.max(0, T.arabCons - T.arabProdC);
+  T.arabSS = T.arabCons ? T.arabProd / T.arabCons * 100 : null;
 }
 
 /* ============================ الألوان والمقاييس ============================ */
 const RAMP_SEQ = ['#fff1a8', '#f6c445', '#e8791d', '#a3200d'];
-const RAMP_SS = ['#e5484d', '#f5a524', '#30a46c'];
+const RAMP_C = ['#fdf2c4', '#f8d98a', '#f0b25a', '#dd7f2e', '#b8451a', '#7d2109'];
+const RAMP_SS = ['#b2182b', '#ef8a62', '#fddbc7', '#a6dba0', '#2d6a4f'];
 const hex3 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 function lerp(stops, t) {
   t = Math.min(1, Math.max(0, t));
@@ -474,106 +533,162 @@ function lerp(stops, t) {
 }
 const METRICS = {
   production: { label: 'الإنتاج', unit: 'مليون طن', val: d => d.p, mode: 'sqrt' },
-  area: { label: 'المساحة', unit: 'مليون هكتار', val: d => d.a, mode: 'sqrt' },
-  yield: { label: 'الإنتاجية', unit: 'طن/هكتار', val: d => d.a > 0 ? d.y : null, mode: 'linear' },
-  selfsuff: { label: 'الاكتفاء الذاتي', unit: '%', val: d => d.ss, mode: 'ss' }
+  area: { label: 'المساحة المحصودة', unit: 'مليون هكتار', val: d => d.a, mode: 'sqrt' },
+  yield: { label: 'الإنتاجية', unit: 'طن/هكتار', val: d => d.y, mode: 'linear' },
+  selfsuff: { label: 'الاكتفاء الذاتي', unit: '%', val: d => d.ss, mode: 'ss' },
+  imports: { label: 'الواردات', unit: 'مليون طن', val: d => d.imp, mode: 'sqrt' }
 };
+function clsIdx(v, mk) {
+  const b = BREAKS[mk] || [];
+  let i = 0; while (i < b.length && v >= b[i]) i++;
+  return i;
+}
+function colorFor(d, mk) {
+  const v = METRICS[mk].val(d);
+  if (v == null || isNaN(v)) return null;
+  const ramp = mk === 'selfsuff' ? RAMP_SS : RAMP_C;
+  return ramp[Math.min(ramp.length - 1, clsIdx(v, mk))];
+}
 function tOf(d, mk) {
   mk = mk || metric;
   const m = METRICS[mk], v = m.val(d);
   if (v == null || isNaN(v)) return null;
-  const r = RANGE[mk];
-  if (m.mode === 'sqrt') return Math.sqrt(Math.max(0, v) / (r.max || 1));
-  if (m.mode === 'ss') return Math.min(v, 100) / 100;
-  return (v - r.min) / ((r.max - r.min) || 1);
+  const b = BREAKS[mk] || [];
+  return b.length ? Math.min(1, clsIdx(v, mk) / b.length) : 0;
 }
-const ssColor = v => lerp(RAMP_SS, Math.min(v, 100) / 100);
+const ssColor = v => (v == null || isNaN(v)) ? '#9ca3af' : RAMP_SS[Math.min(RAMP_SS.length - 1, clsIdx(v, 'selfsuff'))];
+const ssText = v => v == null ? '—' : (v >= 150 ? 'مُصدِّر' : fmt(v, 0) + '%');
 
 /* ============================ الخريطة ============================ */
-const map = L.map('map', { zoomControl: false, minZoom: 2, maxZoom: 12, worldCopyJump: true, zoomSnap: 0.5 })
-  .setView([28, 25], isMobile() ? 2 : 3);
+const map = L.map('map', { zoomControl: false, minZoom: 1, maxZoom: 12, worldCopyJump: true, zoomSnap: 0.5 });
+const WORLD_BOUNDS = [[-56, -168], [76, 176]];
+if (isMobile()) map.fitBounds(WORLD_BOUNDS); else map.setView([20, 32], 2);
 
 const CARTO = 'https://{s}.basemaps.cartocdn.com/{v}/{z}/{x}/{y}{r}.png';
 const bases = {
-  dark: L.tileLayer(CARTO.replace('{v}', 'dark_all'), { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO' }),
-  light: L.tileLayer(CARTO.replace('{v}', 'light_all'), { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO' }),
+  light: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors' }),
+  dark: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16, attribution: 'Tiles &copy; Esri' }),
+  street: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles &copy; Esri' }),
   sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles &copy; Esri' }),
   osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { subdomains: 'abc', maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }),
   terrain: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { subdomains: 'abc', maxZoom: 17, attribution: '&copy; OpenTopoMap (CC-BY-SA)' }),
   topo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri' }),
-  humanitarian: L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', { subdomains: 'abc', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; HOT' }),
-  voyager: L.tileLayer(CARTO.replace('{v}', 'rastertiles/voyager'), { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; CARTO' })
+  humanitarian: L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; OpenStreetMap &copy; HOT' })
 };
-let curBase = 'sat', tileErrors = 0;
-Object.values(bases).forEach(l => l.on('tileerror', () => { if (++tileErrors === 8) toast('⚠️ تعذّر تحميل صور الخريطة — تأكد من الاتصال بالإنترنت'); }));
-bases.sat.addTo(map);
+let curBase = 'light', tileErrors = 0;
+Object.values(bases).forEach(l => l.on('tileerror', () => { if (++tileErrors === 8) toast('⚠️ تعذّر تحميل خريطة الأساس — تأكد من الاتصال بالإنترنت'); }));
+bases.light.addTo(map);
 
-const markerLayer = L.layerGroup().addTo(map);
-let markers = {};
-let heat = HAS_HEAT ? L.heatLayer([], { radius: 38, blur: 28, maxZoom: 6, max: 1, minOpacity: 0.25,
+/* حدود الدول: طبقة رمادية لكل العالم + طبقة ملوّنة للدول اللي عندها بيانات */
+const baseLayer = L.geoJSON(window.WORLD_GEO, {
+  style: { fillColor: '#eef1f4', fillOpacity: 0.5, color: '#d5dae0', weight: 0.5 },
+  interactive: false
+});
+let dataLayer = null, ISO_MAP = {};
+const geos = {};
+
+let heat = HAS_HEAT ? L.heatLayer([], { radius: 32, blur: 26, maxZoom: 6, max: 1, minOpacity: 0.25,
   gradient: { 0.2: '#fde68a', 0.5: '#f59e0b', 0.8: '#dc2626', 1: '#7f1d1d' } }) : null;
 let heatOn = false;
 
-function popupHtml(d) {
-  const dy = T.avgY ? (d.y / T.avgY - 1) * 100 : 0;
-  let rows = `<tr><td>📊 الإنتاج</td><td>${fmt(d.p)} مليون طن</td></tr>
-    <tr><td>🌐 حصة من العالم</td><td>${fmt(d.share, 1)}%</td></tr>
-    <tr><td>🌱 المساحة</td><td>${fmt(d.a)} مليون هكتار</td></tr>
-    <tr><td>⚡ الإنتاجية</td><td>${fmt(d.y, 1)} طن/هكتار</td></tr>
-    <tr><td>📉 مقابل المتوسط</td><td class="${dy >= 0 ? 'pos' : 'neg'}">${dy >= 0 ? '+' : ''}${fmt(dy, 0)}%</td></tr>`;
-  if (d.ss != null) rows += `<tr><td>🛡️ الاكتفاء الذاتي</td><td>${fmt(d.ss, 0)}%</td></tr>
-    <tr><td>🚢 فجوة الاستيراد</td><td>${fmt(Math.max(0, d.cons - d.p))} مليون طن</td></tr>`;
-  return `<div class="pop"><h3>🌾 ${esc(d.name)}</h3>
-    <div class="pop-sub">المرتبة ${d.rank} من ${DATA.length} حسب الإنتاج</div>
-    <table>${rows}</table>
-    <div class="pop-actions"><button data-act="sim" data-id="${d.id}">🧪 محاكاة</button><button data-act="ask" data-id="${d.id}">💬 اسأل المساعد</button></div></div>`;
+function tipFor(d) {
+  const m = METRICS[metric], v = m.val(d);
+  return '<b>' + esc(d.name) + '</b><br>' + m.label + ': ' + (v == null ? 'لا توجد بيانات' : fmt(v) + ' ' + m.unit);
 }
 
-function buildMarkers() {
-  markerLayer.clearLayers(); markers = {};
-  [...DATA].sort((a, b) => b.p - a.p).forEach(d => {
-    const mk = L.circleMarker([d.lat, d.lng], { radius: 8, weight: 1.5, color: '#fff', fillOpacity: 0.8, fillColor: '#f6c445' });
-    mk.bindTooltip('', { direction: 'top', sticky: true, className: 'tip' });
-    mk.bindPopup(() => popupHtml(d), { maxWidth: 290, autoPanPaddingTopLeft: [20, 90], autoPanPaddingBottomRight: [window.innerWidth > 900 ? 370 : 20, 40] });
-    mk.addTo(markerLayer);
-    markers[d.id] = mk;
+function popupHtml(d) {
+  const srcTxt = d.src === 'faostat'
+    ? 'FAOSTAT 2023 — USDA لا ينشر استهلاكاً قُطرياً لدول الاتحاد الأوروبي'
+    : 'USDA PSD — موسم 2023/24';
+  const n = DATA.filter(x => x.p != null).length;
+  if (d.p == null) return `<div class="pop"><h3>🌾 ${esc(d.name)}</h3>
+    <div class="pop-sub">لا توجد بيانات قمح قُطرية لهذه الدولة في USDA PSD لموسم 2023/24</div>
+    <p style="font-size:12px;line-height:1.7;margin:4px 0">تُعرض رمادية بدل تقدير رقم. لو عندك أرقامها، ارفعها من تبويب «البيانات».</p></div>`;
+  let rows = `<tr><td>📊 الإنتاج</td><td>${d.p == null ? '—' : fmt(d.p) + ' مليون طن'}</td></tr>`;
+  if (d.share != null) rows += `<tr><td>🌐 حصة من العالم</td><td>${fmt(d.share, 1)}%</td></tr>`;
+  if (d.a != null) rows += `<tr><td>🌱 المساحة المحصودة</td><td>${fmt(d.a)} مليون هكتار</td></tr>`;
+  if (d.y != null) rows += `<tr><td>⚡ الإنتاجية</td><td>${fmt(d.y, 1)} طن/هكتار</td></tr>`;
+  if (d.cons != null) rows += `<tr><td>🍞 الاستهلاك المحلي</td><td>${fmt(d.cons)} مليون طن</td></tr>`;
+  if (d.ss != null) rows += `<tr><td>🛡️ الاكتفاء الذاتي</td><td>${ssText(d.ss)}</td></tr>`;
+  if (d.imp != null) rows += `<tr><td>🚢 الواردات</td><td>${fmt(d.imp)} مليون طن</td></tr>`;
+  if (d.exp) rows += `<tr><td>🚚 الصادرات</td><td>${fmt(d.exp)} مليون طن</td></tr>`;
+  return `<div class="pop"><h3>🌾 ${esc(d.name)}</h3>
+    <div class="pop-sub">${d.rank ? 'المرتبة ' + d.rank + ' من ' + n + ' حسب الإنتاج — ' : ''}${esc(srcTxt)}</div>
+    <table>${rows}</table>
+    <div class="pop-actions"><button data-act="sim" data-id="${d.id}">🧪 محاكاة</button><button data-act="ask" data-id="${d.id}">🔍 اسأل</button></div></div>`;
+}
+
+const shapeStyle = f => {
+  const d = ISO_MAP[f.properties.iso];
+  return { fillColor: colorFor(d, metric) || '#e5e7eb', fillOpacity: 0.8, color: '#ffffff', weight: 0.7 };
+};
+
+let NAME2ISO = null;
+const keyName = x => String(x || '').toLowerCase().replace(/[^a-z\u0600-\u06FF]/g, '');
+function nameIndex() {
+  if (NAME2ISO) return NAME2ISO;
+  NAME2ISO = {};
+  (window.WORLD_GEO.features || []).forEach(f => {
+    [f.properties.en, f.properties.ar].forEach(x => { const k = keyName(x); if (k) NAME2ISO[k] = f.properties.iso; });
   });
+  return NAME2ISO;
+}
+
+function buildGeo() {
+  ISO_MAP = {}; Object.keys(geos).forEach(k => delete geos[k]);
+  const ni = nameIndex();
+  DATA.forEach(d => { d.iso = d.iso || ni[keyName(d.en)] || ni[keyName(d.name)] || null; if (d.iso) ISO_MAP[d.iso] = d; });
+  if (dataLayer) map.removeLayer(dataLayer);
+  const feats = (window.WORLD_GEO.features || []).filter(f => ISO_MAP[f.properties.iso]);
+  dataLayer = L.geoJSON({ type: 'FeatureCollection', features: feats }, {
+    style: shapeStyle,
+    onEachFeature: (f, layer) => {
+      const d = ISO_MAP[f.properties.iso];
+      geos[d.id] = layer;
+      layer.bindTooltip('', { sticky: true, className: 'tip' });
+      layer.bindPopup(() => popupHtml(d), { maxWidth: 300, autoPanPaddingTopLeft: [20, 90], autoPanPaddingBottomRight: [window.innerWidth > 900 ? 370 : 20, 40] });
+      layer.on('mouseover', () => { layer.setStyle({ weight: 1.8, color: '#111827' }); layer.setTooltipContent(tipFor(d)); });
+      layer.on('mouseout', () => { layer.setStyle({ weight: 0.7, color: '#ffffff' }); });
+    }
+  }).addTo(map);
+  if (!map.hasLayer(baseLayer)) { baseLayer.addTo(map); }
+  baseLayer.bringToBack();
+}
+
+function renderLegend() {
+  const m = METRICS[metric], b = BREAKS[metric] || [], ramp = metric === 'selfsuff' ? RAMP_SS : RAMP_C;
+  const fb = v => fmt(v, Math.abs(v) >= 10 ? 0 : 1);
+  let h = `<div class="cap">${m.label} (${m.unit})</div>`;
+  for (let i = 0; i < ramp.length; i++) {
+    let lab;
+    if (!b.length) lab = '—';
+    else if (i === 0) lab = 'أقل من ' + fb(b[0]);
+    else if (i === ramp.length - 1) lab = 'أكثر من ' + fb(b[b.length - 1]) + (metric === 'selfsuff' ? ' (مُصدِّر)' : '');
+    else lab = fb(b[i - 1]) + ' – ' + fb(b[i]);
+    h += `<div class="row"><span class="sw" style="background:${ramp[i]}"></span><span>${lab}</span></div>`;
+  }
+  h += '<div class="row no"><span class="sw"></span><span>لا توجد بيانات قطرية</span></div>';
+  $('#legend').innerHTML = h;
 }
 
 function restyle() {
-  const m = METRICS[metric], ramp = metric === 'selfsuff' ? RAMP_SS : RAMP_SEQ;
-  DATA.forEach(d => {
-    const mk = markers[d.id]; if (!mk) return;
-    const t = tOf(d);
-    if (t == null) {
-      mk.setStyle({ fillColor: '#6b7280', fillOpacity: 0.28, color: '#9ca3af', weight: 1 });
-      mk.setRadius(4);
-      mk.setTooltipContent(esc(d.name) + ' — لا توجد بيانات لهذا المؤشر');
-      return;
-    }
-    mk.setStyle({ fillColor: lerp(ramp, t), fillOpacity: 0.84, color: '#fff', weight: 1.5 });
-    mk.setRadius(metric === 'selfsuff' ? 7 + 14 * Math.sqrt((d.cons || 0) / RANGE.cons) : 5 + 26 * t);
-    mk.setTooltipContent('<b>' + esc(d.name) + '</b><br>' + m.label + ': ' + fmt(m.val(d)) + ' ' + m.unit);
-  });
-  const r = RANGE[metric];
-  $('#legend-bar').style.background = 'linear-gradient(to right,' + ramp.join(',') + ')';
-  $('#lg-min').textContent = metric === 'selfsuff' ? '0%' : (m.mode === 'sqrt' ? '0' : fmt(r.min));
-  $('#lg-max').textContent = metric === 'selfsuff' ? '100%+' : fmt(r.max);
-  $('#lg-unit').textContent = m.label + ' (' + m.unit + ')';
+  if (dataLayer) dataLayer.setStyle(shapeStyle);
+  renderLegend();
   updateHeat();
 }
 
 function updateHeat() {
   if (!heat) return;
   const pts = [];
-  DATA.forEach(d => { const t = tOf(d); if (t != null) pts.push([d.lat, d.lng, Math.max(0.08, t)]); });
+  DATA.forEach(d => { const t = tOf(d); if (t != null && d.lat != null) pts.push([d.lat, d.lng, Math.max(0.08, t)]); });
   heat.setLatLngs(pts);
 }
 
 function focusCountry(d) {
-  const mk = markers[d.id]; if (!mk) return;
-  map.flyTo([d.lat, d.lng], d.p > 20 ? 4 : (d.p > 3 ? 5 : 6), { duration: 1.2 });
-  setTimeout(() => mk.openPopup(), 1000);
+  const l = geos[d.id];
+  if (!l) { toast('لا توجد بيانات قطرية لهذه الدولة في المصدر'); return; }
+  map.fitBounds(l.getBounds().pad(0.35), { maxZoom: 6 });
+  setTimeout(() => l.openPopup(), 900);
   if (isMobile()) setSide(false);
 }
 
@@ -588,7 +703,7 @@ map.on('popupopen', e => {
 
 $('#b-zin').onclick = () => map.zoomIn();
 $('#b-zout').onclick = () => map.zoomOut();
-$('#b-home').onclick = () => map.flyTo([28, 25], isMobile() ? 2 : 3);
+$('#b-home').onclick = () => { if (isMobile()) map.flyToBounds(WORLD_BOUNDS); else map.flyTo([20, 32], 2); };
 $('#b-heat').onclick = function () {
   if (!heat) { toast('ملحق الخريطة الحرارية لم يتحمّل'); return; }
   heatOn = !heatOn;
@@ -606,7 +721,12 @@ $$('#metric-seg button').forEach(b => b.onclick = () => {
 window.addEventListener('resize', () => map.invalidateSize());
 
 /* ============================ اللوحات ============================ */
-function setSide(show) { $('#sidebar').classList.toggle('hidden', !show); if (show && isMobile()) setChat(false); }
+function setSide(show) {
+  $('#sidebar').classList.toggle('hidden', !show);
+  const wideTab = $('#sidebar').classList.contains('wide');
+  document.body.classList.toggle('wide-open', !!show && wideTab && window.innerWidth > 900);
+  if (show && isMobile()) setChat(false);
+}
 function setChat(show) { $('#chat').classList.toggle('hidden', !show); if (show && isMobile()) setSide(false); }
 $('#btn-side').onclick = () => setSide($('#sidebar').classList.contains('hidden'));
 $('#btn-chat').onclick = () => setChat($('#chat').classList.contains('hidden'));
@@ -616,9 +736,14 @@ function openTab(id) {
   $$('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
   $$('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
   setSide(true);
-  if (id === 'charts') renderCharts();
-  if (id === 'food') renderFood();
-  setTimeout(() => [chTop, chShare, chFood].forEach(c => c && c.resize()), 60);
+  const wideTab = id === 'charts' || id === 'food' || id === 'sources';
+  $('#sidebar').classList.toggle('wide', wideTab);
+  document.body.classList.toggle('wide-open', wideTab && window.innerWidth > 900);
+  setTimeout(() => {
+    if (id === 'charts') renderCharts();
+    if (id === 'food') renderFood();
+    [chTop, chShare, chFood].forEach(c => c && c.resize());
+  }, 60);
 }
 $$('.tab-btn').forEach(b => b.onclick = () => openTab(b.dataset.tab));
 
@@ -627,10 +752,10 @@ function renderOverview() {
   const top3 = by.slice(0, 3), top3s = top3.reduce((s, d) => s + d.p, 0) / WORLD * 100;
   const hiY = DATA.filter(d => d.a >= 1).sort((a, b) => b.y - a.y)[0];
   const arabShare = T.arabP / WORLD * 100;
-  const arabSS = T.arabCons ? T.arabProdC / T.arabCons * 100 : null;
+  const arabSS = T.arabSS;
 
   let h = '<div class="cards">' +
-    `<div class="card"><div class="t">🌍 الإنتاج العالمي (تقدير)</div><div class="n">${fmt(WORLD, 0)}M</div><div class="s">مليون طن — المدرج هنا ${fmt(T.sumP, 0)}M (${fmt(T.sumP / WORLD * 100, 0)}%)</div></div>` +
+    `<div class="card"><div class="t">🌍 الإنتاج العالمي</div><div class="n">${fmt(WORLD, 0)}M</div><div class="s">مليون طن — مجموع الدول المدرجة ${fmt(T.sumP, 0)}M (${fmt(T.sumP / WORLD * 100, 0)}%)</div></div>` +
     `<div class="card"><div class="t">🏆 أكبر منتج</div><div class="n">${esc(top.name)}</div><div class="s">${fmt(top.p)} مليون طن</div></div>` +
     `<div class="card"><div class="t">⚡ متوسط الإنتاجية (مرجّح)</div><div class="n">${fmt(T.avgY, 1)}</div><div class="s">طن/هكتار — الدول المدرجة</div></div>` +
     `<div class="card"><div class="t">🥇 الأعلى إنتاجية (مساحة ≥ 1M)</div><div class="n">${hiY ? esc(hiY.name) : '—'}</div><div class="s">${hiY ? fmt(hiY.y, 1) + ' طن/هكتار' : ''}</div></div>` +
@@ -644,7 +769,7 @@ function renderOverview() {
   if (egy && T.avgY) ins.push(`🇪🇬 إنتاجية مصر ≈ <b>${fmt(egy.y, 1)}</b> طن/هكتار — ${egy.y >= T.avgY ? 'أعلى' : 'أقل'} من متوسط الدول المدرجة بنحو ${fmt(Math.abs(egy.y / T.avgY - 1) * 100, 0)}%.${egy.ss != null ? ' لكن الاكتفاء الذاتي ≈ <b>' + fmt(egy.ss, 0) + '%</b> فقط، فالمشكلة في المساحة والاستهلاك أكثر منها في الإنتاجية.' : ''}`);
   const weak = DATA.filter(d => d.arab && d.ss != null).sort((a, b) => a.ss - b.ss).slice(0, 3);
   if (weak.length) ins.push(`⚠️ أضعف اكتفاء ذاتي عربي (حسب التقديرات): ${weak.map(d => esc(d.name) + ' ' + fmt(d.ss, 0) + '%').join('، ')}.`);
-  if (T.arabGap) ins.push(`💵 الفجوة الاستيرادية للدول العربية المتاحة بياناتها ≈ <b>${fmt(T.arabGap)}</b> مليون طن ≈ <b>$${fmt(T.arabGap * price / 1000, 1)}</b> مليار سنوياً بسعر $${fmt(price, 0)}/طن.`);
+  if (T.arabImp) ins.push(`💵 واردات القمح العربية ≈ <b>${fmt(T.arabImp)}</b> مليون طن ≈ <b>$${fmt(T.arabImp * price / 1000, 1)}</b> مليار سنوياً بسعر افتراضي $${fmt(price, 0)}/طن (السعر قابل للتعديل).`);
   h += ins.map(t => `<div class="insight">${t}</div>`).join('');
   $('#overview').innerHTML = h;
   $('#badge-count').textContent = '🌐 ' + DATA.length + ' دولة';
@@ -687,12 +812,13 @@ function renderFood() {
   if (!arr.length) { $('#food-table').innerHTML = '<p class="hint">لا توجد دول عربية بها بيانات سكان واستهلاك.</p>'; return; }
   let rows = arr.map(d => {
     const gap = Math.max(0, d.cons - d.p);
-    return `<tr class="clk" data-id="${d.id}"><td>${esc(d.name)}</td><td>${fmt(d.p)}</td><td>${fmt(d.cons)}</td><td><span class="pill" style="background:${ssColor(d.ss)}">${fmt(d.ss, 0)}%</span></td><td>${fmt(gap)}</td></tr>`;
+    return `<tr class="clk" data-id="${d.id}"><td>${esc(d.name)}</td><td>${fmt(d.p)}</td><td>${fmt(d.cons)}</td><td><span class="pill" style="background:${ssColor(d.ss)}">${fmt(d.ss, 0)}%</span></td><td>${fmt(d.imp)}</td><td>${fmt(gap)}</td></tr>`;
   }).join('');
-  const P = arr.reduce((s, d) => s + d.p, 0), C = arr.reduce((s, d) => s + d.cons, 0), G = Math.max(0, C - P);
-  rows += `<tr class="tot"><td>الإجمالي</td><td>${fmt(P)}</td><td>${fmt(C)}</td><td>${fmt(P / C * 100, 0)}%</td><td>${fmt(G)}</td></tr>`;
-  $('#food-table').innerHTML = `<table class="tbl"><tr><th>الدولة</th><th>إنتاج</th><th>استهلاك</th><th>اكتفاء</th><th>فجوة</th></tr>${rows}</table>
-    <div class="insight">💵 تكلفة سد الفجوة بالاستيراد ≈ <b>$${fmt(G * price / 1000, 1)}</b> مليار سنوياً (الأرقام بمليون طن، السعر $${fmt(price, 0)}/طن).</div>`;
+  const P = arr.reduce((s, d) => s + d.p, 0), C = arr.reduce((s, d) => s + d.cons, 0),
+        I = arr.reduce((s, d) => s + (d.imp || 0), 0), G = Math.max(0, C - P);
+  rows += `<tr class="tot"><td>الإجمالي</td><td>${fmt(P)}</td><td>${fmt(C)}</td><td>${fmt(P / C * 100, 0)}%</td><td>${fmt(I)}</td><td>${fmt(G)}</td></tr>`;
+  $('#food-table').innerHTML = `<table class="tbl"><tr><th>الدولة</th><th>إنتاج</th><th>استهلاك</th><th>اكتفاء</th><th>واردات</th><th>فجوة</th></tr>${rows}</table>
+    <div class="insight">💵 الواردات الفعلية للدول دي ≈ <b>${fmt(I)}</b> مليون طن ≈ <b>$${fmt(I * price / 1000, 1)}</b> مليار سنوياً بسعر افتراضي $${fmt(price, 0)}/طن.</div>`;
   if (HAS_CHART) {
     const d3 = { labels: arr.map(d => d.name), datasets: [
       { label: 'الإنتاج', data: arr.map(d => +d.p.toFixed(2)), backgroundColor: '#2d5a3f', borderRadius: 3 },
@@ -724,7 +850,7 @@ function runSim() {
     const b0 = g0 * price / 1000, b1 = g1 * price / 1000, db = (b1 - b0) * 1000;
     h += `<div class="sim-box">الاكتفاء الذاتي<b>${fmt(ss0, 0)}% ← ${fmt(ss1, 0)}%</b></div>
       <div class="sim-box">فجوة الاستيراد<b>${fmt(g0)} ← ${fmt(g1)}</b>مليون طن</div>
-      <div class="sim-box wide">💵 فاتورة الاستيراد التقديرية: <b>$${fmt(b0, 2)} ← $${fmt(b1, 2)} مليار</b>
+      <div class="sim-box wide">💵 فاتورة سد الفجوة (تقديري): <b>$${fmt(b0, 2)} ← $${fmt(b1, 2)} مليار</b>
       <span class="${db <= 0 ? 'pos' : 'neg'}">${db <= 0 ? 'توفير' : 'زيادة'} ≈ $${fmt(Math.abs(db), 0)} مليون سنوياً</span></div>`;
   } else {
     h += '<div class="sim-box wide">أدخل الاستهلاك السنوي (مليون طن) علشان تشوف الاكتفاء الذاتي وفاتورة الاستيراد.</div>';
@@ -756,7 +882,8 @@ function parseCSV(text) {
   const head = split(lines[0]).map(h => h.toLowerCase());
   const col = (...ns) => { for (const n of ns) { const i = head.indexOf(n); if (i >= 0) return i; } return -1; };
   const iN = col('country', 'name', 'الدولة'), iLa = col('lat', 'latitude'), iLn = col('lng', 'lon', 'longitude'),
-        iP = col('production', 'p'), iA = col('area', 'a'), iAr = col('arab'), iPo = col('pop'), iKg = col('kg');
+        iP = col('production', 'p'), iA = col('area', 'a'), iAr = col('arab'),
+        iC = col('consumption', 'cons', 'الاستهلاك'), iI = col('imports', 'imp', 'الواردات');
   const miss = [['country', iN], ['lat', iLa], ['lng', iLn], ['production', iP], ['area', iA]].filter(x => x[1] < 0).map(x => x[0]);
   if (miss.length) throw new Error('أعمدة ناقصة: ' + miss.join(', '));
   const rows = []; let bad = 0;
@@ -764,8 +891,9 @@ function parseCSV(text) {
     const c = split(lines[i]);
     const name = c[iN], lat = parseFloat(c[iLa]), lng = parseFloat(c[iLn]), p = parseFloat(c[iP]), a = parseFloat(c[iA]);
     if (!name || [lat, lng, p, a].some(isNaN) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || p < 0 || a < 0) { bad++; continue; }
-    rows.push({ name, lat, lng, p, a, arab: iAr >= 0 && /^(1|true|yes|نعم)$/i.test(c[iAr] || ''),
-      pop: iPo >= 0 ? (parseFloat(c[iPo]) || null) : null, kg: iKg >= 0 ? (parseFloat(c[iKg]) || null) : null });
+    const num = i => (i >= 0 ? (parseFloat(c[i]) || null) : null);
+    rows.push({ name, en: name, iso: null, lat, lng, p, a, cons: num(iC), imp: num(iI), exp: null, feed: null, fsi: null,
+      src: 'csv', arab: iAr >= 0 && /^(1|true|yes|نعم)$/i.test(c[iAr] || '') });
   }
   if (!rows.length) throw new Error('مفيش صفوف صالحة في الملف');
   return { rows, bad };
@@ -786,8 +914,9 @@ $('#file-csv').addEventListener('change', function () {
 });
 $('#btn-export').onclick = () => {
   const q = v => /[",;\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
-  const lines = ['country,lat,lng,production,area,arab,pop,kg'].concat(DATA.map(d =>
-    [q(d.name), d.lat, d.lng, d.p, d.a, d.arab ? 1 : 0, d.pop == null ? '' : d.pop, d.kg == null ? '' : d.kg].join(',')));
+  const lines = ['country,lat,lng,production,area,consumption,imports,arab'].concat(DATA.map(d =>
+    [q(d.name), d.lat, d.lng, d.p == null ? '' : d.p, d.a == null ? '' : d.a, d.cons == null ? '' : d.cons,
+     d.imp == null ? '' : d.imp, d.arab ? 1 : 0].join(',')));
   const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'wheat-data.csv';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -797,7 +926,7 @@ $('#world-total').addEventListener('input', function () {
   const v = parseFloat(this.value); if (!(v > 0)) return; WORLD = v; compute(); renderOverview(); if (chShare) renderCharts();
 });
 
-/* ============================ المساعد الذكي ============================ */
+/* ============================ البحث السريع (كلمات مفتاحية) ============================ */
 const norm = s => String(s || '').toLowerCase()
   .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
   .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
@@ -845,9 +974,9 @@ function addMsg(html, user) {
 }
 
 function infoReply(d) {
-  let s = `🌾 ${B('إنتاج القمح في ' + d.name)}\n\n📊 الإنتاج: ${fmt(d.p)} مليون طن (${fmt(d.share, 1)}% من العالم)\n🥇 الترتيب: ${d.rank} من ${DATA.length}\n🌱 المساحة: ${fmt(d.a)} مليون هكتار\n⚡ الإنتاجية: ${fmt(d.y, 1)} طن/هكتار`;
+  let s = `🌾 ${B('إنتاج القمح في ' + d.name)}\n\n📊 الإنتاج: ${fmt(d.p)} مليون طن (${fmt(d.share, 1)}% من العالم)\n🥇 الترتيب: ${d.rank} من ${DATA.filter(x => x.p != null).length}\n🌱 المساحة: ${fmt(d.a)} مليون هكتار\n⚡ الإنتاجية: ${fmt(d.y, 1)} طن/هكتار`;
   if (d.ss != null) s += `\n🛡️ الاكتفاء الذاتي: ${fmt(d.ss, 0)}% — فجوة ${fmt(Math.max(0, d.cons - d.p))} مليون طن`;
-  s += '\n\n(أرقام تقريبية لموسم 2023/24)';
+  s += '\n\n(المصدر: USDA PSD، موسم 2023/24)';
   return s;
 }
 function cmpLine(label, a, b, unit, d1, d2, dg) {
@@ -881,11 +1010,11 @@ function foodReply(d) {
   if (!d) {
     const arr = DATA.filter(x => x.arab && x.ss != null).sort((a, b) => a.ss - b.ss);
     return `🛡️ ${B('الاكتفاء الذاتي العربي (من الأضعف)')}\n\n` + arr.map((x, i) => `${i + 1}. ${B(x.name)}: ${fmt(x.ss, 0)}% — فجوة ${fmt(Math.max(0, x.cons - x.p))} مليون طن`).join('\n') +
-      '\n\n(الاستهلاك تقديري = السكان × نصيب الفرد)';
+      '\n\n(الاستهلاك المحلي من USDA PSD، موسم 2023/24)';
   }
-  if (d.ss == null) return `ℹ️ مفيش بيانات استهلاك لـ ${B(d.name)}. أضف عمودي pop وkg في ملف CSV من تبويب «البيانات».`;
+  if (d.ss == null) return `ℹ️ مفيش استهلاك قُطري منشور لـ ${B(d.name)} — USDA ينشر دول الاتحاد الأوروبي كتجميع واحد.`;
   const gap = Math.max(0, d.cons - d.p);
-  return `🛡️ ${B('الأمن الغذائي — ' + d.name)}\n\n🌾 الإنتاج: ${fmt(d.p)} مليون طن\n🍞 الاستهلاك (تقديري): ${fmt(d.cons)} مليون طن\n📉 الاكتفاء الذاتي: ${B(fmt(d.ss, 0) + '%')}\n🚢 الفجوة: ${fmt(gap)} مليون طن ≈ ${B('$' + fmt(gap * price / 1000, 2) + ' مليار')} بسعر $${fmt(price, 0)}/طن\n\n💡 جرّب تبويب «محاكاة» لمعرفة أثر زيادة المساحة أو الإنتاجية.`;
+  return `🛡️ ${B('الأمن الغذائي — ' + d.name)}\n\n🌾 الإنتاج: ${fmt(d.p)} مليون طن\n🍞 الاستهلاك المحلي: ${fmt(d.cons)} مليون طن\n📉 الاكتفاء الذاتي: ${B(fmt(d.ss, 0) + '%')}\n🚢 الفجوة: ${fmt(gap)} مليون طن ≈ ${B('$' + fmt(gap * price / 1000, 2) + ' مليار')} بسعر $${fmt(price, 0)}/طن\n\n💡 جرّب تبويب «محاكاة» لمعرفة أثر زيادة المساحة أو الإنتاجية.`;
 }
 function forecastReply(d, year) {
   const target = Math.min(2050, Math.max(2026, year || 2030)), n = target - 2024;
@@ -923,7 +1052,7 @@ function reply(q) {
 function send() {
   const inp = $('#chat-input'), q = inp.value.trim(); if (!q) return;
   addMsg(q, true); inp.value = '';
-  const typing = addMsg('⏳ جاري التفكير...', false);
+  const typing = addMsg('⏳ جاري البحث...', false);
   setTimeout(() => { typing.remove(); try { addMsg(reply(q), false); } catch (e) { addMsg('حصل خطأ غير متوقع، جرّب صياغة تانية.', false); console.error(e); } }, 350);
 }
 function ask(q) { $('#chat-input').value = q; send(); }
@@ -947,17 +1076,29 @@ function rebuild() {
   const egy = DATA.find(d => d.name === 'مصر');
   sel.value = prev && DATA[+prev] ? prev : String(egy ? egy.id : DATA[0].id);
   $('#world-total').value = WORLD; $('#price-food').value = price; $('#price-sim').value = price;
-  buildMarkers(); restyle(); renderOverview(); renderRanking(); renderFood(); onSimCountry();
-  if (chTop || chShare) renderCharts();
+  buildGeo(); restyle(); renderOverview(); renderRanking(); onSimCountry();
+  const active = ($('.tab-pane.active') || {}).id || '';
+  if (active === 'tab-food') renderFood();
+  if (active === 'tab-charts') renderCharts();
 }
 
 loadRows(DEFAULT_ROWS);
 rebuild();
 
-if (isMobile()) { setSide(false); setChat(false); }
-else { setSide(true); setChat(window.innerWidth >= 1200 && window.innerHeight >= 720); }
+setSide(!isMobile());
+setChat(false);
 
-setTimeout(() => map.invalidateSize(), 200);
+window.__wheat = { focus: n => { const d = DATA.find(x => x.name === n); if (d) focusCountry(d); }, tab: openTab, ask: q => { setChat(true); ask(q); } };
+
+(function () {
+  const h = (location.hash || '').replace('#', '');
+  if (h && document.querySelector('.tab-btn[data-tab="' + h + '"]')) { setSide(true); openTab(h); }
+})();
+
+setTimeout(() => {
+  map.invalidateSize();
+  if (isMobile()) map.fitBounds(WORLD_BOUNDS); else map.setView([20, 32], 2);
+}, 200);
 console.log('✅ تم تحميل ' + DATA.length + ' دولة');
 })();
 </script>
