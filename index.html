@@ -1112,7 +1112,7 @@ function addMsg(html, user) {
 function infoReply(d) {
   let s = `🌾 ${B('إنتاج ' + cropName() + ' في ' + d.name)}\n\n📊 الإنتاج: ${fmt(d.p)} مليون طن (${fmt(d.share, 1)}% من العالم)\n🥇 الترتيب: ${d.rank} من ${DATA.filter(x => x.p != null).length}\n🌱 المساحة: ${fmt(d.a)} مليون هكتار\n⚡ الإنتاجية: ${fmt(d.y, 1)} طن/هكتار`;
   if (d.ss != null) s += `\n🛡️ الاكتفاء الذاتي: ${fmt(d.ss, 0)}% — فجوة ${fmt(Math.max(0, d.cons - d.p))} مليون طن`;
-  s += '\n\n(المصدر: USDA PSD، موسم 2023/24)';
+  s += '\n\n(المصدر: USDA PSD، موسم ' + seasonLabel(CUR_YEAR) + ')';
   return s;
 }
 function cmpLine(label, a, b, unit, d1, d2, dg) {
@@ -1146,16 +1146,17 @@ function foodReply(d) {
   if (!d) {
     const arr = DATA.filter(x => x.arab && x.ss != null).sort((a, b) => a.ss - b.ss);
     return `🛡️ ${B('الاكتفاء الذاتي العربي (من الأضعف)')}\n\n` + arr.map((x, i) => `${i + 1}. ${B(x.name)}: ${fmt(x.ss, 0)}% — فجوة ${fmt(Math.max(0, x.cons - x.p))} مليون طن`).join('\n') +
-      '\n\n(الاستهلاك المحلي من USDA PSD، موسم 2023/24)';
+      '\n\n(الاستهلاك المحلي من USDA PSD، موسم ' + seasonLabel(CUR_YEAR) + ')';
   }
   if (d.ss == null) return `ℹ️ مفيش استهلاك قُطري منشور لـ ${B(d.name)} — USDA ينشر دول الاتحاد الأوروبي كتجميع واحد.`;
   const gap = Math.max(0, d.cons - d.p);
   return `🛡️ ${B('الأمن الغذائي — ' + d.name)}\n\n🌾 الإنتاج: ${fmt(d.p)} مليون طن\n🍞 الاستهلاك المحلي: ${fmt(d.cons)} مليون طن\n📉 الاكتفاء الذاتي: ${B(fmt(d.ss, 0) + '%')}\n🚢 الفجوة: ${fmt(gap)} مليون طن ≈ ${B('$' + fmt(gap * price / 1000, 2) + ' مليار')} بسعر $${fmt(price, 0)}/طن\n\n💡 جرّب تبويب «محاكاة» لمعرفة أثر زيادة المساحة أو الإنتاجية.`;
 }
 function forecastReply(d, year) {
-  const target = Math.min(2050, Math.max(2026, year || 2030)), n = target - 2024;
+  const baseYear = CUR_YEAR;
+  const target = Math.min(2050, Math.max(baseYear + 1, year || 2030)), n = target - baseYear;
   const base = d ? d.p : T.sumP, name = d ? d.name : 'الدول المدرجة';
-  let s = `🔮 ${B('سيناريوهات إنتاج ' + name + ' حتى ' + target)}\n(الأساس: موسم 2023/24 = ${fmt(base)} مليون طن)\n\n`;
+  let s = `🔮 ${B('سيناريوهات إنتاج ' + name + ' حتى ' + target)}\n(الأساس: موسم ${seasonLabel(baseYear)} = ${fmt(base)} مليون طن)\n\n`;
   [['متحفظ', 0.5], ['أساسي', 1.0], ['متفائل', 1.8]].forEach(x => { s += `• ${x[0]} (نمو ${x[1]}% سنوياً): ${B(fmt(base * Math.pow(1 + x[1] / 100, n)) + ' مليون طن')}\n`; });
   if (d && d.cons) {
     const cons = d.cons * Math.pow(1.015, n), prod = base * Math.pow(1.01, n);
@@ -1173,7 +1174,7 @@ function reply(q) {
 
   if (!cs.length && t.length < 28 && has('مرحبا', 'اهلا', 'السلام', 'هلا', 'مساعده', 'help')) return HELP;
   if (cs.length >= 2 && !ym) return compareReply(cs[0], cs[1]);
-  if (ym || has('توقع', 'مستقبل', 'سيناريو', 'تنبؤ')) return forecastReply(d0, ym ? +ym[0] : 2030);
+  if (ym || has('توقع', 'مستقبل', 'سيناريو', 'تنبؤ')) return forecastReply(d0, ym ? +ym[0] : null);
   if (has('اكتفاء', 'امن غذائي', 'استيراد', 'فجوه', 'فاتوره')) return foodReply(d0);
   if (d0 && has('اظهر', 'اعرض', 'وريني', 'وين', 'موقع', 'اذهب', 'روح', 'خريطه')) { focusCountry(d0); return `🗺️ جاري التوجه إلى ${B(d0.name)} على الخريطة...\n\n` + infoReply(d0); }
   if (has('عرب')) return arabReply();
