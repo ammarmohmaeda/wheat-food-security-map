@@ -3,6 +3,7 @@
 window.ANALYST = (function () {
   const MD = window.MD || { countries: {}, data: {}, pop: {}, totals: {} };
   const CROPS = ['wheat', 'maize', 'rice', 'barley', 'soy'];
+  const YEARS = (MD.years || [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]).slice();
   const CAR = { wheat: 'القمح', maize: 'الذرة', rice: 'الأرز', barley: 'الشعير', soy: 'فول الصويا' };
   const CW = { wheat: ['قمح', 'wheat'], maize: ['ذره', 'maize', 'corn'], rice: ['ارز', 'rice'], barley: ['شعير', 'barley'], soy: ['صويا', 'soy', 'soybean'] };
   const U = { production: 'مليون طن', area: 'مليون هكتار', yield: 'طن/هكتار', cons: 'مليون طن', imports: 'مليون طن', exports: 'مليون طن', stocks: 'مليون طن', selfsuff: '%', pc: 'كجم/فرد/سنة', dep: '%' };
@@ -80,7 +81,7 @@ window.ANALYST = (function () {
     return hits.sort((a, b) => a.pos - b.pos).map(h => h.iso).slice(0, 4);
   }
   function findCrop(q) { for (const c of CROPS) { if (CW[c].some(w => q.indexOf(nz(w)) >= 0)) return c; } return null; }
-  function findYears(q) { const m = q.match(/20\d{2}/g) || []; return m.map(Number).filter(y => y >= 2015 && y <= 2024); }
+  function findYears(q) { const m = q.match(/20\d{2}/g) || []; const lo = Math.min.apply(null, YEARS), hi = Math.max.apply(null, YEARS); return m.map(Number).filter(y => y >= lo && y <= hi); }
   function metricOf(q) {
     if (/اعتماد.{0,12}(استيراد|واردات)|نسبه الاستيراد|import.?depend/.test(q)) return 'dep';
     if (/نصيب الفرد|للفرد|per.?capita/.test(q)) return 'pc';
@@ -193,7 +194,7 @@ window.ANALYST = (function () {
     const inh = [];
     crop = newCrop || (prev && prev.crop) || ctx.crop || 'wheat';
     if (!newCrop && prev && prev.crop) inh.push('crop');
-    year = years.length ? years[years.length - 1] : ((prev && prev.year) || ctx.year || 2024);
+    year = years.length ? years[years.length - 1] : ((prev && prev.year) || ctx.year || Math.max.apply(null, YEARS));
     if (!years.length && prev && prev.year) inh.push('year');
     countries = newCs.length ? newCs : ((prev && prev.countries) || []);
     if (!newCs.length && prev && prev.countries && prev.countries.length) inh.push('countries');
@@ -321,9 +322,10 @@ window.ANALYST = (function () {
     // ---- trend / change ----
     if (op === 'trend') {
       const iso = countries[0], m = metric;
-      let y1 = years.length ? Math.min.apply(null, years) : 2015;
-      let y2 = years.length >= 2 ? Math.max.apply(null, years) : 2024;
-      if (y1 >= y2) { y1 = Math.min(y1, 2015); y2 = 2024; }
+      const yMin = Math.min.apply(null, YEARS), yMax = Math.max.apply(null, YEARS);
+      let y1 = years.length ? Math.min.apply(null, years) : yMin;
+      let y2 = years.length >= 2 ? Math.max.apply(null, years) : yMax;
+      if (y1 >= y2) { y1 = yMin; y2 = yMax; }
       const pts = [];
       for (let y = y1; y <= y2; y++) { const r = row(iso, crop, y); if (!r) continue; const v = metricVal(iso, r, y, m); if (v != null) pts.push({ y: y, v: v }); }
       if (pts.length < 2) return help(chips);
