@@ -138,7 +138,6 @@
   var NODATA = '#d7dbdf';
 
   var egMap = null, egLayer = null, egNou = null, egBounds = null;
-  var egSatLayer = null, egSatCtrl = null, egSatPane = null, egSatOn = false, egSatFitted = false;
 
   function $(id) { return document.getElementById(id); }
   function fmtNum(v, dec) {
@@ -210,8 +209,6 @@
     egMap = L.map('eg-bigmap', { zoomControl: true, attributionControl: false, zoomSnap: 0.25, zoomDelta: 0.5 });
     egMap.setView([26.8, 30.0], 6);
     egLayer = L.layerGroup().addTo(egMap);
-    egSatCredit();
-    egSatFillSelect();
     if (D.outline) L.geoJSON(D.outline, { style: { color: '#9aa7b1', weight: 1, fill: false, dashArray: '4,3' } }).addTo(egMap);
     egRender();
     setTimeout(egRefit, 150);
@@ -248,7 +245,7 @@
       $('eg-clusters').innerHTML = '<div class="eg-empty">مفيش بيانات للمؤشر في الموسم ده.</div>';
       var bb0 = null;
       D.units.forEach(function (u) {
-        var l = L.geoJSON(u.geometry, { style: { color: '#fff', weight: 0.8, fillColor: NODATA, fillOpacity: egSatOn ? 0.22 : 1 } })
+        var l = L.geoJSON(u.geometry, { style: { color: '#fff', weight: 0.8, fillColor: NODATA, fillOpacity: 1 } })
           .bindTooltip('<b>' + u.name_ar + '</b><br>لا توجد بيانات', { sticky: true }).addTo(egLayer);
         var b = l.getBounds(); bb0 = bb0 ? bb0.extend(b) : b;
       });
@@ -337,7 +334,7 @@
       var v = data.values[u.code];
       var significant = showLisa && li[u.code] && li[u.code].p <= 0.05;
       var fill = significant ? QCOL[li[u.code].quad] : colourOf(v);
-      var l = L.geoJSON(u.geometry, { style: { color: '#ffffff', weight: 0.8, fillColor: fill, fillOpacity: egSatOn ? 0.22 : 1 } })
+      var l = L.geoJSON(u.geometry, { style: { color: '#ffffff', weight: 0.8, fillColor: fill, fillOpacity: 1 } })
         .bindTooltip('<b>' + u.name_ar + '</b><br>' + IND[ind].label + ': ' + fmtNum(v, IND[ind].dec) +
           (significant ? '<br>' + QUAD[li[u.code].quad] + ' (p=' + li[u.code].p.toFixed(3) + ')' : ''), { sticky: true })
         .addTo(egLayer);
@@ -346,7 +343,7 @@
 
     D.units.forEach(function (u) {
       if (data.values[u.code] !== undefined) return;
-      var l = L.geoJSON(u.geometry, { style: { color: '#ffffff', weight: 0.8, fillColor: NODATA, fillOpacity: egSatOn ? 0.22 : 1 } })
+      var l = L.geoJSON(u.geometry, { style: { color: '#ffffff', weight: 0.8, fillColor: NODATA, fillOpacity: 1 } })
         .bindTooltip('<b>' + u.name_ar + '</b><br>لا توجد بيانات', { sticky: true }).addTo(egLayer);
       var b = l.getBounds(); bounds = bounds ? bounds.extend(b) : b;
     });
@@ -365,76 +362,6 @@
     }
   }
 
-
-  /* ============================ طبقة صور Sentinel-2 (صور حقيقية) ============================ */
-  var SAT = window.EG_SAT || null;
-
-  function egSatBounds() { return [[SAT.aoi.s, SAT.aoi.w], [SAT.aoi.n, SAT.aoi.e]]; }
-
-  function egSatScene() {
-    if (!SAT || !SAT.scenes.length) return null;
-    var sel = $('eg-sat-date'), id = sel ? sel.value : '';
-    for (var i = 0; i < SAT.scenes.length; i++) { if (SAT.scenes[i].id === id) return SAT.scenes[i]; }
-    return SAT.scenes[0];
-  }
-
-  function egSatFillSelect() {
-    var sel = $('eg-sat-date');
-    if (!sel || !SAT || sel.options.length) return;
-    SAT.scenes.forEach(function (s) {
-      var o = document.createElement('option');
-      o.value = s.id;
-      o.textContent = s.label + ' — ' + s.why;
-      sel.appendChild(o);
-    });
-    sel.value = SAT.scenes[0].id;
-  }
-
-  function egSatCredit() {
-    if (!egMap || egSatCtrl) return;
-    egSatCtrl = L.control({ position: 'bottomleft' });
-    egSatCtrl.onAdd = function () {
-      var d = L.DomUtil.create('div', 'eg-sat-credit');
-      d.id = 'eg-sat-credit';
-      d.style.display = 'none';
-      return d;
-    };
-    egSatCtrl.addTo(egMap);
-  }
-
-  function egSatHtml(s) {
-    var tiles = s.tiles.map(function (t) { return t.tile; });
-    var plats = [];
-    s.tiles.forEach(function (t) { if (plats.indexOf(t.platform) < 0) plats.push(t.platform); });
-    return '<b>Sentinel-2 L2A</b> — تصوير ' + s.date + ' • ' + s.utc + '<br>' +
-      'القمر: ' + plats.join(' + ') + '<div class="c3">المسارات: ' + tiles.join(' • ') + '</div>' +
-      'أقصى غطاء سحابي ' + s.cloud_max.toFixed(2) + '% • دقة العرض ≈ ' + SAT.mpp + ' م/بكسل' +
-      '<div class="c2">' + SAT.credit + '</div>';
-  }
-
-  function egSatApply() {
-    if (!egMap || !SAT) return;
-    var box = $('eg-sat');
-    var on = !!(box && box.checked);
-    var bar = $('eg-sat-bar'), meta = $('eg-sat-meta'), credit = $('eg-sat-credit');
-    if (bar) bar.classList.toggle('hidden', !on);
-    if (meta) meta.classList.toggle('hidden', !on);
-    if (egSatLayer) { egMap.removeLayer(egSatLayer); egSatLayer = null; }
-    egSatOn = on;
-    if (!on) { if (credit) credit.style.display = 'none'; return; }
-    var s = egSatScene();
-    if (!s) return;
-    if (!egSatPane) {
-      egSatPane = egMap.createPane('egsat');
-      egSatPane.style.zIndex = 2;
-      egSatPane.style.pointerEvents = 'none';
-    }
-    egSatLayer = L.imageOverlay(s.file, egSatBounds(), { pane: 'egsat', opacity: 0.95, interactive: false }).addTo(egMap);
-    if (meta) meta.innerHTML = egSatHtml(s);
-    if (credit) { credit.innerHTML = egSatHtml(s); credit.style.display = 'block'; }
-    if (!egSatFitted) { egSatFitted = true; egMap.fitBounds(egSatBounds(), { padding: [16, 16] }); }
-  }
-
   function egBoot() {
     if (!D) return;
     var ss = $('eg-season'), ii = $('eg-ind');
@@ -450,8 +377,6 @@
     ss.addEventListener('change', egRender);
     ii.addEventListener('change', egRender);
     $('eg-lisa').addEventListener('change', egRender);
-    if ($('eg-sat')) $('eg-sat').addEventListener('change', function () { egSatApply(); egRender(); });
-    if ($('eg-sat-date')) $('eg-sat-date').addEventListener('change', egSatApply);
     document.addEventListener('click', function (e) {
       var btn = e.target && e.target.closest ? e.target.closest('.tab-btn') : null;
       if (!btn) return;
