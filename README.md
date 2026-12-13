@@ -14,6 +14,7 @@
 - **USDA FAS — Production, Supply and Distribution (PSD)**: جدول `psd_grains_pulses` للقمح والذرة والأرز والشعير، وجدول `psd_oilseeds` لفول الصويا. الإنتاج، المساحة المحصودة، الإنتاجية، الاستهلاك المحلي (غذاء + أعلاف + استخدام صناعي)، الواردات، الصادرات، المخزون آخر الموسم. مواسم 2015/16 حتى 2024/25. <https://apps.fas.usda.gov/psdonline/app/index.html>
 - **World Bank** `SP.POP.TOTL` — عدد السكان لسنة بداية كل موسم (لحساب نصيب الفرد). <https://data.worldbank.org/indicator/SP.POP.TOTL>
 - **Natural Earth 1:110m admin-0** — حدود الدول.
+- **geoBoundaries gbOpen EGY ADM1** — حدود محافظات مصر في تبويب «تحليل مصر» (مصدرها OpenStreetMap عبر Wambacher، ترخيص ODbL 1.0)، مبسّطة للعرض. <https://www.geoboundaries.org/api/current/gbOpen/EGY/ADM1/>
 - الخرائط الأساسية: Esri Gray Canvas / World Imagery / OpenStreetMap / OpenTopoMap.
 
 الأرز أرقامه أرز مطحون (Rice, Milled) لا شعير. USDA ينشر الاتحاد الأوروبي كتجميع واحد، فيظهر كصف «الاتحاد الأوروبي» في الجداول والترتيب، ومن غير حدود على الخريطة.
