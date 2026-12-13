@@ -393,6 +393,7 @@ body.eg-active #legend{visibility:hidden}
       <label class="eg-check"><input type="checkbox" id="eg-lisa" checked /> إظهار التجمّعات المحلية على الخريطة</label>
       <ul class="eg-legend" id="eg-legend"></ul>
       <div class="eg-note" id="eg-note"></div>
+      <p class="hint" id="eg-boundary-credit">حدود المحافظات على الخريطة: <b>geoBoundaries gbOpen EGY ADM1</b> (ترخيص <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>)، مصدرها OpenStreetMap عبر Wambacher، ومبسّطة للعرض. <a href="https://www.geoboundaries.org/api/current/gbOpen/EGY/ADM1/" target="_blank" rel="noopener">geoBoundaries</a></p>
       <div class="cards" style="margin-top:10px">
         <div class="card"><div class="t">معامل موران العام (I)</div><div class="n" id="eg-I">—</div><div class="s">تجاور الملكة، موحّد الصفوف</div></div>
         <div class="card alt"><div class="t">القيمة الاحتمالية</div><div class="n" id="eg-p">—</div><div class="s">ثنائية الاتجاه، 999 تبديلاً</div></div>
@@ -454,6 +455,7 @@ body.eg-active #legend{visibility:hidden}
       <p>الصفحة ملفات ثابتة على GitHub Pages: ملف HTML، وملفات JS للبيانات وحدود الدول والمحلل. مفيش سيرفر ولا قاعدة بيانات ولا مفتاح API، وكل الحسابات بتتم في المتصفح وقت فتح الصفحة. مكتبة الخريطة (Leaflet) ومكتبة الرسوم (Chart.js) بتتحمّل من CDN وقت فتح الصفحة.</p>
       <p>الأرقام الأصلية من USDA FAS، قاعدة Production, Supply and Distribution: جدول psd_grains_pulses للقمح والذرة والأرز والشعير، وجدول psd_oilseeds لفول الصويا، لعشرة مواسم من 2015/16 لـ 2024/25، بآخر مراجعة شهرية. من كل صف بناخد الإنتاج والمساحة المحصودة والاستهلاك المحلي والواردات والصادرات والمخزون آخر الموسم. الوحدات مليون طن، والمساحة مليون هكتار، والأرز على أساس الأرز المطحون مش الشعير.</p>
       <p>عدد السكان من World Bank (SP.POP.TOTL) لسنة بداية الموسم، وبيتستخدم في نصيب الفرد بس. حدود الدول من Natural Earth مقياس 1:110 مليون، وبتتطابق مع الصفوف بكود ISO3.</p>
+      <p>حدود محافظات مصر في تبويب «تحليل مصر» من geoBoundaries (gbOpen EGY ADM1، مصدرها OpenStreetMap عبر Wambacher) بترخيص ODbL 1.0، ومبسّطة للعرض. الحدود دي للعرض بس؛ أرقام المساحة والإنتاج والمساحة المحصولية جاية من نشرة وزارة الزراعة، مش محسوبة من الشكل الهندسي.</p>
       <p>الصفحة بتحسب المؤشرات المشتقة بنفسها من الأرقام الخام: الإنتاجية (الإنتاج ÷ المساحة المحصودة)، والاكتفاء الذاتي (الإنتاج ÷ الاستهلاك المحلي)، والفجوة، وفاتورة الاستيراد، ونصيب الفرد. مفيش رقم مشتق بيتعرض من غير ما يتحسب هنا، فلو اتغيّر السعر أو الموسم أو المحصول كل حاجة بتتحسب من جديد.</p>
 
       <h4>الموسم</h4>
@@ -497,6 +499,7 @@ body.eg-active #legend{visibility:hidden}
             <td>World Bank — <code>SP.POP.TOTL</code>، سنة بداية الموسم نفسها.
             <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener">data.worldbank.org</a></td></tr>
         <tr><td>حدود الدول</td><td>Natural Earth، admin 0 countries، مقياس 1:110 مليون</td></tr>
+        <tr><td>حدود محافظات مصر (تبويب «تحليل مصر»)</td><td>geoBoundaries — gbOpen EGY ADM1 (2017)، مصدرها OpenStreetMap عبر Wambacher، ترخيص ODbL 1.0. الحدود مبسّطة للعرض (تقريب 0.004°). <a href="https://www.geoboundaries.org/api/current/gbOpen/EGY/ADM1/" target="_blank" rel="noopener">geoboundaries.org</a></td></tr>
         <tr><td>الخرائط الأساسية</td><td>Esri Gray Canvas وWorld Imagery، وOpenStreetMap وOpenTopoMap</td></tr>
       </table>
 
