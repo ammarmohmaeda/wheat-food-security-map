@@ -278,15 +278,6 @@ body.eg-active #legend{visibility:hidden}
 .eg-cluster .nm{font-weight:600}
 .eg-cluster .tag{font-size:10.5px;padding:1px 7px;border-radius:999px;color:#fff}
 .eg-empty{font-size:12px;color:var(--muted);padding:6px 0}
-/* ---- طبقة صور Sentinel-2 على خريطة مصر ---- */
-.eg-sat-bar{display:flex;gap:6px;align-items:center;margin:0 0 8px}
-.eg-sat-bar select{flex:1;min-width:0;padding:6px;border:1px solid var(--line);border-radius:8px;font-size:12px;background:#fff}
-.eg-sat-credit{background:rgba(255,255,255,.94);color:#1f2937;padding:5px 9px;border-radius:9px;font-size:11px;line-height:1.6;direction:rtl;text-align:right;box-shadow:0 2px 10px rgba(0,0,0,.2);max-width:min(92vw,330px)}
-.eg-sat-credit b{color:var(--g1)}
-.eg-sat-credit .c2{color:var(--muted);font-size:10.5px;direction:ltr;text-align:right;unicode-bidi:plaintext}
-@media (max-width:768px){.eg-sat-credit{font-size:10px;line-height:1.5;padding:4px 7px;max-width:calc(100vw - 24px)}
-  .eg-sat-credit .c3{display:none}
-  .eg-sat-credit .c2{font-size:9.5px}}
 @media (max-width:768px){.eg-map{height:46vh;min-height:280px}}
 
 .w-toggle{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12px;color:var(--muted);cursor:pointer;
@@ -400,11 +391,6 @@ body.eg-active #legend{visibility:hidden}
         <div><label class="f" for="eg-ind">المؤشر</label><select class="full" id="eg-ind"></select></div>
       </div>
       <label class="eg-check"><input type="checkbox" id="eg-lisa" checked /> إظهار التجمّعات المحلية على الخريطة</label>
-      <label class="eg-check"><input type="checkbox" id="eg-sat" /> صور Sentinel-2 حقيقية فوق المحافظات</label>
-      <div class="eg-sat-bar hidden" id="eg-sat-bar">
-        <select id="eg-sat-date" aria-label="تاريخ تصوير Sentinel-2"></select>
-      </div>
-      <div class="eg-note hidden" id="eg-sat-meta"></div>
       <ul class="eg-legend" id="eg-legend"></ul>
       <div class="eg-note" id="eg-note"></div>
       <div class="cards" style="margin-top:10px">
@@ -489,7 +475,7 @@ body.eg-active #legend{visibility:hidden}
       <ul class="formulas">
         <li>تحليل مصر متاح على مستوى المحافظات، لخمسة مواسم من نشرة الإحصاءات الزراعية الشتوية الرسمية لوزارة الزراعة (2018/2019 و2021/2022–2024/2025). يحسب معامل موران للإنتاجية ونسبة المساحة على أرض جديدة، ويعرض تجمّعات LISA المحلية بطبقة تهشير.</li>
         <li>تتوفر على خريطة العالم طبقة لعرض تجمّعات LISA على مستوى الدول. يظل التحليل على مستوى الدولة عالميًا والمحافظة في مصر، ولا يصل إلى تفاصيل مكانية أدق.</li>
-<li>الصور الفضائية مضمّنة في تبويب «تحليل مصر» فقط: طبقة صور Sentinel-2 L2A حقيقية بألوان طبيعية لمربع الدلتا والأراضي الجديدة، بتاريخ التصوير والمسار ونسبة الغطاء السحابي وإسناد Copernicus. لا يوجد تصنيف لغطاء الأرض، ولا تُستخرج من الصور أي مساحة أو إنتاجية؛ الأرقام الزراعية إحصاءات رسمية مجمّعة.</li>
+        <li>لا يتضمن الموقع استشعارًا عن بعد أو صور أقمار صناعية أو تصنيفًا لغطاء الأرض؛ طبقة Sentinel-2 غير مضمّنة، والبيانات الزراعية إحصاءات مجمّعة.</li>
         <li>مفيش نمذجة إحصائية ولا توقعات: اللي في المحلل عن 2030 سيناريو بافتراض نمو ثابت، مش توقع.</li>
         <li>الاكتفاء الذاتي هنا = الإنتاج ÷ الاستهلاك المحلي الكلي، والاستهلاك الكلي بيشمل الغذاء والأعلاف والاستخدام الصناعي، فمش «اكتفاء غذائي» بالمعنى الضيق.</li>
         <li>الخريطة بتلوّن الإجمالي الوطني، فالدول الكبيرة بتاخد لون أقوى بحكم الحجم مش بحكم الكفاءة؛ للمقارنة الأعدل استخدم الإنتاجية أو نصيب الفرد.</li>
@@ -607,7 +593,6 @@ arab        = 1 لو دولة عربية (اختياري)</pre>
 <script src="analyst.js"></script>
 <script src="world.js"></script>
 <script src="egypt-data.js"></script>
-<script src="egypt-sat.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
 <script src="spatial.js"></script>
