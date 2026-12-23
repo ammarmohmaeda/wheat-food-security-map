@@ -142,7 +142,7 @@
   function $(id) { return document.getElementById(id); }
   function fmtNum(v, dec) {
     if (v === null || v === undefined || isNaN(v)) return '—';
-    return Number(v).toLocaleString('ar-EG', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    return Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
   }
 
   function egValues(season, ind) {
@@ -236,11 +236,27 @@
     $('eg-ind-name').textContent = IND[ind].label;
     $('eg-season-name').textContent = 'موسم ' + season;
 
+    var totEl = $('eg-total');
+    if (totEl) {
+      var sumP = 0, nP = 0;
+      D.units.forEach(function (u) {
+        var rec = D.seasons[season] && D.seasons[season][u.code];
+        if (rec && rec.prod != null) { sumP += rec.prod; nP++; }
+      });
+      var ndT = D.noubaria && D.noubaria.seasons[season];
+      var MDd = window.MD, usdaP = null;
+      var yr = String(parseInt(season.slice(0, 4), 10));
+      if (MDd && MDd.data && MDd.data.wheat && MDd.data.wheat.EGY && MDd.data.wheat.EGY[yr]) usdaP = MDd.data.wheat.EGY[yr].p;
+      totEl.textContent = nP
+        ? 'إجمالي النشرة: ' + (sumP / 1e6).toFixed(2) + ' مليون طن' + (ndT ? '، ومع النوبارية ' + ((sumP + ndT.prod) / 1e6).toFixed(2) : '') + (usdaP != null ? ' — مقابل ' + usdaP.toFixed(1) + ' مليون طن عند USDA لنفس الموسم.' : '.')
+        : '';
+    }
+
     var data = ind === 'share' ? egShare(season) : ind === 'shift' ? egShift(season) : egValues(season, ind);
     var warn = $('eg-warn');
 
     if (!data.codes.length) {
-      warn.textContent = 'المؤشر ده مش متاح للموسم ده: تفصيل الأراضي القديمة/الجديدة بيبدأ من 2018/2019.';
+      warn.textContent = 'المؤشر ده مش متاح للموسم ده: تفصيل الأراضي القديمة/الجديدة موجود في 2018/2019 و2021/2022–2024/2025 بس.';
       ['eg-I', 'eg-p', 'eg-n', 'eg-nb'].forEach(function (id) { $(id).textContent = '—'; });
       $('eg-clusters').innerHTML = '<div class="eg-empty">مفيش بيانات للمؤشر في الموسم ده.</div>';
       var bb0 = null;
@@ -302,7 +318,6 @@
       }
     }
     items.push({ c: NODATA, t: 'لا توجد بيانات' });
-    egLegend(items);
 
     var sig = codes.filter(function (c) { return li[c].p <= 0.05; }).sort(function (a, b) { return li[a].p - li[b].p; });
     var box = $('eg-clusters');
@@ -329,7 +344,7 @@
       ? 'الوحدات الملوّنة بألوان التجمّعات على الخريطة هي اللي الاختبار المحلي حطها داخل تجمّع دال عند p ≤ 0.05، والباقي بألوان المؤشر.'
       : 'التجمّعات المحلية مخفية على الخريطة، والإحصائية العامة محسوبة زي ما هي.';
 
-    var bounds = null;
+    var bounds = null, sigLayers = [];
     units.forEach(function (u) {
       var v = data.values[u.code];
       var significant = showLisa && li[u.code] && li[u.code].p <= 0.05;
@@ -338,8 +353,19 @@
         .bindTooltip('<b>' + u.name_ar + '</b><br>' + IND[ind].label + ': ' + fmtNum(v, IND[ind].dec) +
           (significant ? '<br>' + QUAD[li[u.code].quad] + ' (p=' + li[u.code].p.toFixed(3) + ')' : ''), { sticky: true })
         .addTo(egLayer);
+      if (significant) sigLayers.push({ l: l, q: li[u.code].quad });
       var b = l.getBounds(); bounds = bounds ? bounds.extend(b) : b;
     });
+
+    if (sigLayers.length && ensurePatterns(egMap)) {
+      sigLayers.forEach(function (s) { s.l.setStyle({ fillColor: 'url(#lisaHatch' + s.q + ')', fillOpacity: 1 }); });
+    }
+    if (showLisa && sig.length) {
+      var quads = [];
+      sig.forEach(function (c) { if (quads.indexOf(li[c].quad) < 0) quads.push(li[c].quad); });
+      quads.forEach(function (q) { items.push({ c: hatchCss(q), t: 'تجمّع ' + QUAD[q] }); });
+    }
+    egLegend(items);
 
     D.units.forEach(function (u) {
       if (data.values[u.code] !== undefined) return;
@@ -445,9 +471,10 @@
     return { values: vals, codes: codes };
   }
 
-  function ensurePatterns() {
-    if (!siteMap || !siteMap.getPanes) return false;
-    var pane = siteMap.getPanes().overlayPane;
+  function ensurePatterns(mapObj) {
+    var m = mapObj || siteMap;
+    if (!m || !m.getPanes) return false;
+    var pane = m.getPanes().overlayPane;
     var svg = pane && pane.querySelector('svg');
     if (!svg) return false;
     if (svg.querySelector('#lisa-defs')) return true;
@@ -538,8 +565,12 @@
     $('w-p').textContent = res.p.toFixed(3);
     $('w-n').textContent = res.n;
 
-    $('w-head').textContent = 'على مستوى الدول، الاختبار لم يكشف عن ارتباط مكاني عام دال في إنتاجية القمح ' +
-      '(I = ' + res.I.toFixed(3) + '، p = ' + res.p.toFixed(3) + '، n = ' + res.n + ').' +
+    var cropAr = 'المحصول';
+    (MD.crops || []).forEach(function (c) { if (c.id === crop) cropAr = c.ar || cropAr; });
+    $('w-head').textContent = 'على مستوى الدول، ' + (res.p <= 0.05
+      ? 'الاختبار كشف ارتباطاً مكانياً عاماً دالاً في إنتاجية ' + cropAr
+      : 'الاختبار لم يكشف عن ارتباط مكاني عام دال في إنتاجية ' + cropAr) +
+      ' (I = ' + res.I.toFixed(3) + '، p = ' + res.p.toFixed(3) + '، n = ' + res.n + ').' +
       (sig.length ? ' ' + sig.length + ' وحدات بس اتحددت كتجمّعات محلية، وهي اللي تحت.' : '');
 
     $('w-method').textContent = 'أوزان ملكة (queen) من رؤوس حدود Natural Earth، موحّدة الصفوف؛ ' +
@@ -560,7 +591,7 @@
       cl.appendChild(el);
     });
 
-    var hatch = ensurePatterns();
+    var hatch = ensurePatterns(siteMap);
     sig.forEach(function (u) {
       var q = li[u.code].quad;
       L.geoJSON(u.geometry, {

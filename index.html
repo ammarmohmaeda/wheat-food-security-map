@@ -385,12 +385,13 @@ body.eg-active #legend{visibility:hidden}
   <div class="tab-content">
     <div id="tab-overview" class="tab-pane active"><div id="overview"></div></div>
     <div id="tab-egypt" class="tab-pane">
-      <p class="hint">تحليل على مستوى محافظات مصر من نشرة وزارة الزراعة (الجزء الأول — المحاصيل الشتوية)، جدول 2. الإحصاءات بتتحسب هنا في المتصفح من نفس الملفات، مفيش سيرفر.</p>
+      <p class="hint">تحليل على مستوى محافظات مصر من نشرة وزارة الزراعة (الجزء الأول — المحاصيل الشتوية)، جدول 2، ومن الجهاز المركزي للتعبئة العامة والإحصاء للمواسم 2014/2015–2017/2018 و2019/2020–2020/2021. الإحصاءات بتتحسب هنا في المتصفح من نفس الملفات، مفيش سيرفر.</p>
       <div class="eg-controls">
         <div><label class="f" for="eg-season">الموسم</label><select class="full" id="eg-season"></select></div>
         <div><label class="f" for="eg-ind">المؤشر</label><select class="full" id="eg-ind"></select></div>
       </div>
       <label class="eg-check"><input type="checkbox" id="eg-lisa" checked /> إظهار التجمّعات المحلية على الخريطة</label>
+      <p class="hint" id="eg-total" style="margin:2px 0 0"></p>
       <ul class="eg-legend" id="eg-legend"></ul>
       <div class="eg-note" id="eg-note"></div>
       <p class="hint" id="eg-boundary-credit">حدود المحافظات على الخريطة: <b>geoBoundaries gbOpen EGY ADM1</b> (ترخيص <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>)، مصدرها OpenStreetMap عبر Wambacher، ومبسّطة للعرض. <a href="https://www.geoboundaries.org/api/current/gbOpen/EGY/ADM1/" target="_blank" rel="noopener">geoBoundaries</a></p>
@@ -453,9 +454,9 @@ body.eg-active #legend{visibility:hidden}
       <div class="method">
       <h4>كيف اتبنى المشروع</h4>
       <p>الصفحة ملفات ثابتة على GitHub Pages: ملف HTML، وملفات JS للبيانات وحدود الدول والمحلل. مفيش سيرفر ولا قاعدة بيانات ولا مفتاح API، وكل الحسابات بتتم في المتصفح وقت فتح الصفحة. مكتبة الخريطة (Leaflet) ومكتبة الرسوم (Chart.js) بتتحمّل من CDN وقت فتح الصفحة.</p>
-      <p>الأرقام الأصلية من USDA FAS، قاعدة Production, Supply and Distribution: جدول psd_grains_pulses للقمح والذرة والأرز والشعير، وجدول psd_oilseeds لفول الصويا، لعشرة مواسم من 2015/16 لـ 2024/25، بآخر مراجعة شهرية. من كل صف بناخد الإنتاج والمساحة المحصودة والاستهلاك المحلي والواردات والصادرات والمخزون آخر الموسم. الوحدات مليون طن، والمساحة مليون هكتار، والأرز على أساس الأرز المطحون مش الشعير.</p>
+      <p>الأرقام الأصلية من USDA FAS، قاعدة Production, Supply and Distribution: جدول psd_grains_pulses للقمح والذرة والأرز والشعير، وجدول psd_oilseeds لفول الصويا، لعشرة مواسم من 2015/16 لـ 2024/25، بآخر مراجعة شهرية. من كل صف بناخد الإنتاج والمساحة المحصودة والاستهلاك المحلي والواردات والصادرات والمخزون آخر الموسم. الوحدات مليون طن، والمساحة مليون هكتار، والأرز على أساس الأرز المطحون مش الأرز الشعير.</p>
       <p>عدد السكان من World Bank (SP.POP.TOTL) لسنة بداية الموسم، وبيتستخدم في نصيب الفرد بس. حدود الدول من Natural Earth مقياس 1:110 مليون، وبتتطابق مع الصفوف بكود ISO3.</p>
-      <p>حدود محافظات مصر في تبويب «تحليل مصر» من geoBoundaries (gbOpen EGY ADM1، مصدرها OpenStreetMap عبر Wambacher) بترخيص ODbL 1.0، ومبسّطة للعرض. الحدود دي للعرض بس؛ أرقام المساحة والإنتاج والمساحة المحصولية جاية من نشرة وزارة الزراعة، مش محسوبة من الشكل الهندسي.</p>
+      <p>حدود محافظات مصر في تبويب «تحليل مصر» من geoBoundaries (gbOpen EGY ADM1، مصدرها OpenStreetMap عبر Wambacher) بترخيص ODbL 1.0، ومبسّطة للعرض. الحدود دي للعرض بس؛ أرقام المساحة والإنتاج والمساحة المحصولية جاية من نشرة وزارة الزراعة (والمواسم الأقدم من الجهاز المركزي للتعبئة العامة والإحصاء)، مش محسوبة من الشكل الهندسي.</p>
       <p>الصفحة بتحسب المؤشرات المشتقة بنفسها من الأرقام الخام: الإنتاجية (الإنتاج ÷ المساحة المحصودة)، والاكتفاء الذاتي (الإنتاج ÷ الاستهلاك المحلي)، والفجوة، وفاتورة الاستيراد، ونصيب الفرد. مفيش رقم مشتق بيتعرض من غير ما يتحسب هنا، فلو اتغيّر السعر أو الموسم أو المحصول كل حاجة بتتحسب من جديد.</p>
 
       <h4>الموسم</h4>
@@ -475,10 +476,10 @@ body.eg-active #legend{visibility:hidden}
 
       <h4>حدود المشروع</h4>
       <ul class="formulas">
-        <li>تحليل مصر متاح على مستوى المحافظات، لخمسة مواسم من نشرة الإحصاءات الزراعية الشتوية الرسمية لوزارة الزراعة (2018/2019 و2021/2022–2024/2025). يحسب معامل موران للإنتاجية ونسبة المساحة على أرض جديدة، ويعرض تجمّعات LISA المحلية بطبقة تهشير.</li>
-        <li>تتوفر على خريطة العالم طبقة لعرض تجمّعات LISA على مستوى الدول. يظل التحليل على مستوى الدولة عالميًا والمحافظة في مصر، ولا يصل إلى تفاصيل مكانية أدق.</li>
-        <li>لا يتضمن الموقع استشعارًا عن بعد أو صور أقمار صناعية أو تصنيفًا لغطاء الأرض؛ طبقة Sentinel-2 غير مضمّنة، والبيانات الزراعية إحصاءات مجمّعة.</li>
-        <li>مفيش نمذجة إحصائية ولا توقعات: اللي في المحلل عن 2030 سيناريو بافتراض نمو ثابت، مش توقع.</li>
+        <li>تحليل مصر على مستوى المحافظات، لأحد عشر موسماً: 2018/2019 و2021/2022–2024/2025 من نشرة الإحصاءات الزراعية الشتوية الرسمية لوزارة الزراعة، و2014/2015–2017/2018 و2019/2020–2020/2021 من الجهاز المركزي للتعبئة العامة والإحصاء. بيحسب معامل موران للإنتاجية ونسبة المساحة على أرض جديدة، وبيعرض تجمّعات LISA المحلية بطبقة تهشير.</li>
+        <li>وفي خريطة العالم طبقة بتعرض تجمّعات LISA على مستوى الدول. التحليل فضل على مستوى الدولة في العالم والمحافظة في مصر، ومش بيوصل لتفاصيل مكانية أدق.</li>
+        <li>الموقع مش فيه استشعار عن بعد ولا صور أقمار صناعية ولا تصنيف غطاء أرض؛ طبقة Sentinel-2 مش مضمّنة، والبيانات الزراعية إحصاءات مجمّعة.</li>
+        <li>مفيش نمذجة إحصائية ولا توقعات: اللي في الشات السريع عن 2030 سيناريو بافتراض نمو ثابت، مش توقع.</li>
         <li>الاكتفاء الذاتي هنا = الإنتاج ÷ الاستهلاك المحلي الكلي، والاستهلاك الكلي بيشمل الغذاء والأعلاف والاستخدام الصناعي، فمش «اكتفاء غذائي» بالمعنى الضيق.</li>
         <li>الخريطة بتلوّن الإجمالي الوطني، فالدول الكبيرة بتاخد لون أقوى بحكم الحجم مش بحكم الكفاءة؛ للمقارنة الأعدل استخدم الإنتاجية أو نصيب الفرد.</li>
         <li>البيانات سنوية وUSDA بيراجعها شهريًا، فالأرقام ممكن تتغيّر من مراجعة لمراجعة، ومفيش هوامش خطأ ولا فترات ثقة.</li>
@@ -495,17 +496,19 @@ body.eg-active #legend{visibility:hidden}
             <td>USDA FAS — Production, Supply and Distribution (PSD)، جدول <code>psd_grains_pulses</code> للقمح والذرة والأرز والشعير، وجدول <code>psd_oilseeds</code> لفول الصويا، لكل المواسم من 2015/16 حتى 2024/25، آخر مراجعة شهرية.
             <a href="https://apps.fas.usda.gov/psdonline/app/index.html" target="_blank" rel="noopener">psdonline</a></td></tr>
         <tr><td>الأرز</td><td>أرقام USDA للأرز المطحون (Rice, Milled) لا الأرز الشعير، فالوحدات كلها مليون طن مطحون.</td></tr>
+        <tr><td>الصادرات المصرية</td><td>رقم الصادرات في PSD معادل قمح وأغلبه دقيق: PSD بيحسب دقيق القمح × 1.368، وصادرات الدقيق المصري وصلت 1.5 مليون طن في 2023/24.</td></tr>
         <tr><td>عدد السكان (لحساب نصيب الفرد)</td>
             <td>World Bank — <code>SP.POP.TOTL</code>، سنة بداية الموسم نفسها.
             <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener">data.worldbank.org</a></td></tr>
         <tr><td>حدود الدول</td><td>Natural Earth، admin 0 countries، مقياس 1:110 مليون</td></tr>
+        <tr><td>أرقام محافظات مصر (تبويب «تحليل مصر»)</td><td>وزارة الزراعة — نشرة الإحصاءات الزراعية، الجزء الأول (المحاصيل الشتوية)، جدول 2، للمواسم 2018/2019 و2021/2022–2024/2025؛ والمواسم 2014/2015–2017/2018 و2019/2020–2020/2021 من الجهاز المركزي للتعبئة العامة والإحصاء (المساحات المحصولية والإنتاج النباتي).</td></tr>
         <tr><td>حدود محافظات مصر (تبويب «تحليل مصر»)</td><td>geoBoundaries — gbOpen EGY ADM1 (2017)، مصدرها OpenStreetMap عبر Wambacher، ترخيص ODbL 1.0. الحدود مبسّطة للعرض (تقريب 0.004°). <a href="https://www.geoboundaries.org/api/current/gbOpen/EGY/ADM1/" target="_blank" rel="noopener">geoboundaries.org</a></td></tr>
-        <tr><td>الخرائط الأساسية</td><td>Esri Gray Canvas وWorld Imagery، وOpenStreetMap وOpenTopoMap</td></tr>
+        <tr><td>الخرائط الأساسية</td><td>Esri Gray Canvas وWorld Imagery وWorld Street Map وWorld Topo Map، وOpenStreetMap وOpenTopoMap وOSM HOT</td></tr>
       </table>
 
       <h4>الصيغ</h4>
       <ul class="formulas">
-        <li><b>الاكتفاء الذاتي</b> = الإنتاج ÷ الاستهلاك المحلي × 100. فوق 150% يُعرض «مُصدِّر» بدل نسبة.</li>
+        <li><b>الاكتفاء الذاتي</b> = الإنتاج ÷ الاستهلاك المحلي × 100. فوق 150% بيظهر «مُصدِّر» بدل النسبة في نافذة الدولة على الخريطة، وفي الترتيب والجداول بتتعرض النسبة عشان المقارنة تفضل ممكنة.</li>
         <li><b>الفجوة</b> = الاستهلاك − الإنتاج (لا تقل عن صفر)، والواردات المعروضة هي أرقام USDA الفعلية لا تقدير.</li>
         <li><b>نصيب الفرد</b> = الاستهلاك المحلي (مليون طن) × 1000 ÷ عدد السكان (مليون نسمة) = كجم للفرد في السنة.</li>
         <li><b>فاتورة الاستيراد</b> = الواردات × سعر الطن. السعر <b>افتراض</b> افتراضي 260 دولار/طن وقابل للتعديل، وليس من المصدر.</li>
@@ -534,8 +537,8 @@ body.eg-active #legend{visibility:hidden}
       <details>
         <summary>صيغة ملف CSV المطلوبة</summary>
 <pre dir="ltr">country,lat,lng,production,area,consumption,imports,arab
-مصر,30.5,31,8.87,1.35,20.5,12.44,1
-الصين,35,105,136.6,23.6,153.5,13.6,0
+مصر,26.51,29.84,9,1.3,20,12.467,1
+الصين,36.61,103.87,140.099,23.587,150,4.169,0
 
 production  = مليون طن
 area        = مليون هكتار
@@ -721,7 +724,7 @@ function compute() {
     d.gap = (d.cons != null && d.p != null) ? Math.max(0, d.cons - d.p) : null;
     d.share = (d.p != null && WORLD > 0) ? d.p / WORLD * 100 : null;
   });
-  [...DATA].filter(d => d.p != null).sort((a, b) => b.p - a.p).forEach((d, i) => { d.rank = i + 1; });
+  [...DATA].filter(d => d.p != null && (!EXCL_AGG || !d.agg)).sort((a, b) => b.p - a.p).forEach((d, i) => { d.rank = i + 1; });
   computeBreaks();
 
   const vals = f => DATA.map(f).filter(v => v != null && !isNaN(v));
@@ -819,7 +822,7 @@ function tipFor(d) {
 
 function popupHtml(d) {
   const srcTxt = 'USDA PSD — موسم ' + seasonLabel(CUR_YEAR);
-  const n = DATA.filter(x => x.p != null).length;
+  const n = DATA.filter(x => x.p != null && (!EXCL_AGG || !x.agg)).length;
   if (d.p == null) return `<div class="pop"><h3>🌾 ${esc(d.name)}</h3>
     <div class="pop-sub">لا توجد بيانات ${cropName()} قُطرية لهذه الدولة في USDA PSD لموسم ${seasonLabel(CUR_YEAR)}</div>
     <p style="font-size:12px;line-height:1.7;margin:4px 0">تُعرض رمادية بدل تقدير رقم. لو عندك أرقامها، ارفعها من تبويب «البيانات».</p></div>`;
@@ -985,7 +988,7 @@ function renderOverview() {
   const ins = [];
   ins.push(`🔎 أكبر 3 منتجين (${top3.map(d => esc(d.name)).join('، ')}) بينتجوا ≈ <b>${fmt(top3s, 0)}%</b> من ${cropName()} العالم — يعني السوق شديد التركّز وأي أزمة عندهم بتهز الأسعار.`);
   const egy = DATA.find(d => d.name === 'مصر');
-  if (egy && T.avgY) ins.push(`🇪🇬 إنتاجية مصر ≈ <b>${fmt(egy.y, 1)}</b> طن/هكتار — ${egy.y >= T.avgY ? 'أعلى' : 'أقل'} من متوسط الدول المدرجة بنحو ${fmt(Math.abs(egy.y / T.avgY - 1) * 100, 0)}%.${egy.ss != null ? ' لكن الاكتفاء الذاتي ≈ <b>' + fmt(egy.ss, 0) + '%</b> فقط، فالمشكلة في المساحة والاستهلاك أكثر منها في الإنتاجية.' : ''}`);
+  if (egy && T.avgY) ins.push(`🇪🇬 إنتاجية مصر ≈ <b>${fmt(egy.y, 1)}</b> طن/هكتار — ${egy.y >= T.avgY ? 'أعلى' : 'أقل'} من متوسط الإنتاجية المرجّح بنحو ${fmt(Math.abs(egy.y / T.avgY - 1) * 100, 0)}%.${egy.ss != null ? ' لكن الاكتفاء الذاتي ≈ <b>' + fmt(egy.ss, 0) + '%</b> فقط، فالمشكلة في المساحة والاستهلاك أكثر منها في الإنتاجية.' : ''}`);
   const weak = DATA.filter(d => d.arab && d.ss != null && keepRow(d)).sort((a, b) => a.ss - b.ss).slice(0, 3);
   if (weak.length) ins.push(`⚠️ أضعف اكتفاء ذاتي عربي (حسب التقديرات): ${weak.map(d => esc(d.name) + ' ' + fmt(d.ss, 0) + '%').join('، ')}.`);
   if (T.arabImp) ins.push(`💵 واردات ${cropName()} العربية ≈ <b>${fmt(T.arabImp)}</b> مليون طن ≈ <b>$${fmt(T.arabImp * price / 1000, 1)}</b> مليار سنوياً بسعر افتراضي $${fmt(price, 0)}/طن (السعر قابل للتعديل).`);
@@ -1143,7 +1146,7 @@ $('#btn-export').onclick = () => {
     [q(d.name), d.lat, d.lng, d.p == null ? '' : d.p, d.a == null ? '' : d.a, d.cons == null ? '' : d.cons,
      d.imp == null ? '' : d.imp, d.arab ? 1 : 0].join(',')));
   const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'wheat-data.csv';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = CUR_CROP + '-' + seasonLabel(CUR_YEAR).replace('/', '-') + '.csv';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 $('#btn-reset').onclick = () => { WORLD = worldTotal(CUR_CROP, CUR_YEAR); loadRows(rowsFor(CUR_CROP, CUR_YEAR)); rebuild(); $('#data-msg').textContent = '↺ تمت استعادة البيانات الافتراضية.'; };
@@ -1199,7 +1202,7 @@ function addMsg(html, user) {
 }
 
 function infoReply(d) {
-  let s = `🌾 ${B('إنتاج ' + cropName() + ' في ' + d.name)}\n\n📊 الإنتاج: ${fmt(d.p)} مليون طن (${fmt(d.share, 1)}% من العالم)\n🥇 الترتيب: ${d.rank} من ${DATA.filter(x => x.p != null).length}\n🌱 المساحة: ${fmt(d.a)} مليون هكتار\n⚡ الإنتاجية: ${fmt(d.y, 1)} طن/هكتار`;
+  let s = `🌾 ${B('إنتاج ' + cropName() + ' في ' + d.name)}\n\n📊 الإنتاج: ${fmt(d.p)} مليون طن (${fmt(d.share, 1)}% من العالم)\n🥇 الترتيب: ${d.rank} من ${DATA.filter(x => x.p != null && (!EXCL_AGG || !x.agg)).length}\n🌱 المساحة: ${fmt(d.a)} مليون هكتار\n⚡ الإنتاجية: ${fmt(d.y, 1)} طن/هكتار`;
   if (d.ss != null) s += `\n🛡️ الاكتفاء الذاتي: ${fmt(d.ss, 0)}% — فجوة ${fmt(Math.max(0, d.cons - d.p))} مليون طن`;
   s += '\n\n(المصدر: USDA PSD، موسم ' + seasonLabel(CUR_YEAR) + ')';
   return s;
@@ -1221,7 +1224,7 @@ function topReply(t, N) {
   let mk = 'production';
   if (t.includes('انتاجيه')) mk = 'yield'; else if (t.includes('مساحه')) mk = 'area';
   const m = METRICS[mk];
-  const arr = DATA.filter(d => m.val(d) != null).sort((a, b) => low ? m.val(a) - m.val(b) : m.val(b) - m.val(a)).slice(0, N);
+  const arr = DATA.filter(d => m.val(d) != null && (!EXCL_AGG || !d.agg)).sort((a, b) => low ? m.val(a) - m.val(b) : m.val(b) - m.val(a)).slice(0, N);
   return `🏆 ${B((low ? 'أقل ' : 'أكبر ') + arr.length + ' دول — ' + m.label)}\n\n` +
     arr.map((d, i) => `${i + 1}. ${B(d.name)}: ${fmt(m.val(d))} ${m.unit}`).join('\n');
 }
@@ -1270,7 +1273,7 @@ function reply(q) {
   if (!cs.length && has('اكبر', 'اعلي', 'اكثر', 'اهم', 'افضل', 'ترتيب', 'top', 'اقل', 'اضعف')) return topReply(t, N);
   if (d0) { focusCountry(d0); return infoReply(d0); }
   if (has('احصاء', 'احصائيات', 'ملخص', 'اجمالي', 'العالم', 'عالمي')) {
-    const top = [...DATA].sort((a, b) => b.p - a.p);
+    const top = [...DATA].filter(d => (!EXCL_AGG || !d.agg)).sort((a, b) => b.p - a.p);
     return `📊 ${B('ملخص ' + cropName() + ' (موسم ' + seasonLabel(CUR_YEAR) + ')')}\n\n🌍 إنتاج العالم: ≈ ${fmt(WORLD, 0)} مليون طن\n🏆 الأكبر: ${B(top[0].name)} (${fmt(top[0].p)}) ثم ${esc(top[1].name)} (${fmt(top[1].p)})\n⚡ متوسط الإنتاجية: ${fmt(T.avgY, 1)} طن/هكتار\n🌾 العالم العربي: ${fmt(T.arabP)} مليون طن (${fmt(T.arabP / WORLD * 100, 1)}%)`;
   }
   return HELP;
@@ -1297,10 +1300,11 @@ $('#search').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(
 function rebuild() {
   compute(); buildIndex();
   $('#country-list').innerHTML = DATA.map(d => `<option value="${esc(d.name)}"></option>`).join('');
-  const sel = $('#sim-country'), prev = sel.value;
+  const sel = $('#sim-country'), prevOpt = sel.options[sel.selectedIndex], prevName = prevOpt ? prevOpt.textContent : '';
   sel.innerHTML = [...DATA].sort((a, b) => a.name.localeCompare(b.name, 'ar')).map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join('');
+  const keep = prevName ? Array.from(sel.options).find(o => o.textContent === prevName) : null;
   const egy = DATA.find(d => d.name === 'مصر');
-  sel.value = prev && DATA[+prev] ? prev : String(egy ? egy.id : DATA[0].id);
+  sel.value = keep ? keep.value : String(egy ? egy.id : DATA[0].id);
   $('#world-total').value = WORLD; $('#price-food').value = price; $('#price-sim').value = price;
   buildGeo(); restyle(); renderOverview(); renderRanking(); onSimCountry();
   const active = ($('.tab-pane.active') || {}).id || '';
@@ -1340,7 +1344,7 @@ setTimeout(() => {
 
 /* ============================ المحلل ============================ */
 const DEF_TEXT = {
-  ss: 'الاكتفاء الذاتي هنا = الإنتاج ÷ الاستهلاك المحلي × 100. فوق 150% بتظهر الدولة «مُصدِّر» بدل نسبة، لأنها بتصدّر فائض كبير عن استهلاكها.',
+  ss: 'الاكتفاء الذاتي هنا = الإنتاج ÷ الاستهلاك المحلي × 100. فوق 150% بتظهر الدولة «مُصدِّر» بدل النسبة في نافذة الدولة على الخريطة، لأنها بتصدّر فائض كبير عن استهلاكها.',
   gap: 'الفجوة = الاستهلاك المحلي − الإنتاج (ومش بتقل عن صفر). الواردات اللي بتظهر في البطاقات أرقام USDA الفعلية، مش تقدير من الفجوة.',
   pc: 'نصيب الفرد = الاستهلاك المحلي (مليون طن) ÷ عدد السكان (مليون نسمة)، فالنتيجة كجم للفرد في السنة. السكان من World Bank لنفس السنة.',
   year: 'الموسم التسويقي في USDA بيمتد على سنتين، فـ2024/25 معناه من 2024 لـ2025. الصفحة بتستخدم سنة بداية الموسم في كل الحسابات والترتيب.',
@@ -1391,7 +1395,7 @@ $$('.agg-toggle').forEach(cb => {
   cb.onchange = () => {
     EXCL_AGG = cb.checked;
     $$('.agg-toggle').forEach(x => { x.checked = EXCL_AGG; });
-    renderRanking(); renderOverview();
+    compute(); renderRanking(); renderOverview();
   };
 });
 $('#an-starters').innerHTML = ANALYST.starters.map(q => '<button>' + esc(q) + '</button>').join('');

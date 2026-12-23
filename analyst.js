@@ -134,7 +134,7 @@ window.ANALYST = (function () {
   }
 
   const DEF = {
-    ss: 'الاكتفاء الذاتي هنا = الإنتاج ÷ الاستهلاك المحلي × 100. فوق 150% بتظهر الدولة «مُصدِّر» بدل نسبة، لأنها بتصدّر فائض كبير عن استهلاكها.',
+    ss: 'الاكتفاء الذاتي هنا = الإنتاج ÷ الاستهلاك المحلي × 100. فوق 150% بتظهر الدولة «مُصدِّر» بدل النسبة في نافذة الدولة على الخريطة، لأنها بتصدّر فائض كبير عن استهلاكها.',
     gap: 'الفجوة = الاستهلاك المحلي − الإنتاج (ومش بتقل عن صفر). الواردات اللي بتظهر في البطاقات أرقام USDA الفعلية، مش تقدير من الفجوة.',
     pc: 'نصيب الفرد = الاستهلاك المحلي (مليون طن) ÷ عدد السكان (مليون نسمة)، فالنتيجة كجم للفرد في السنة. السكان من World Bank لنفس السنة.',
     dep: 'الاعتماد على الاستيراد = الواردات ÷ (الإنتاج + الواردات) × 100. يعني قد إيه من اللي البلد بتستهلكه جاي من برة، مش نسبة من الاستهلاك نفسه.',
@@ -172,7 +172,7 @@ window.ANALYST = (function () {
     const exclAgg = ctx.exclAgg !== false;
     const years = findYears(q);
     const newCrop = findCrop(q);
-    const newCs = findCountries(q);
+    const newCs = findCountries(q.replace(/اجمالي|اجمالى|مجموع/g, ' '));
     const newM = metricOf(q);
 
     const absent = Object.keys(ABSENT).filter(k => q.indexOf(k) >= 0).map(k => ABSENT[k]);
@@ -201,6 +201,44 @@ window.ANALYST = (function () {
     metric = newM || (isRank ? 'production' : ((prev && prev.metric) || 'production'));
     if (!newM && prev && prev.metric) inh.push('metric');
 
+    const chips = [];
+    const C = (k, v, inherited) => chips.push({ k: k, v: v, inh: !!inherited });
+    C('المحصول', CAR[crop], inh.indexOf('crop') >= 0);
+
+    const isWorldQ = /عالم|اجمالي|مجموع|world|total/.test(q);
+    const isArabQ = /عرب|arab/.test(q);
+    const worldMetrics = ['production', 'area', 'cons', 'imports', 'exports', 'stocks'];
+
+    if (!countries.length && isArabQ) {
+      const arIsos = Object.keys(MD.countries).filter(k => MD.countries[k].arab);
+      let ap = 0, ac = 0, ai = 0, an = 0;
+      arIsos.forEach(iso => { const r = row(iso, crop, year); if (!r) return; an++; ap += r.p || 0; if (r.c != null) ac += r.c; ai += r.i || 0; });
+      const wt = (MD.totals[crop] || {})[String(year)] || 0;
+      C('السنة', yrLabel(year));
+      C('النطاق', 'الدول العربية (' + an + ' دولة لها صف)');
+      return {
+        ok: true, chips: chipsOf(chips), slots: { crop: crop, year: year, countries: [], metric: 'production', op: 'arab' },
+        text: 'الدول العربية في ' + CAR[crop] + ' موسم ' + yrLabel(year) + ': إنتاج <b>' + fmt(ap) + '</b> مليون طن' + (wt ? ' (<b>' + fmt(ap / wt * 100, 1) + '%</b> من العالم)' : '') +
+          (ac ? '، استهلاك <b>' + fmt(ac) + '</b> مليون طن، واكتفاء ذاتي <b>' + fmt(ap / ac * 100, 0) + '%</b>' : '') + '، وواردات <b>' + fmt(ai) + '</b> مليون طن.',
+        chart: bars([{ n: 'إنتاج', v: ap }, { n: 'استهلاك', v: ac, c: '#6b7280' }, { n: 'واردات', v: ai, c: '#b45309' }], 'مليون طن'),
+        follow: follow(['أكبر 5 منتجين في ' + CAR[crop] + ' ' + year, 'ملف مصر في ' + CAR[crop] + ' ' + year, 'أكبر 5 مستوردين للقمح ' + year])
+      };
+    }
+    if (!countries.length && isWorldQ && !isArabQ && worldMetrics.indexOf(newM || 'production') >= 0) {
+      const m = newM || 'production';
+      let sum = 0, cnt = 0;
+      for (const iso in MD.data[crop]) { const r = row(iso, crop, year); if (!r) continue; const v = metricVal(iso, r, year, m); if (v == null || isNaN(v)) continue; sum += v; cnt++; }
+      C('السنة', yrLabel(year));
+      C('المؤشر', LBL[m]);
+      C('النطاق', 'إجمالي العالم (' + cnt + ' صف)');
+      return {
+        ok: true, chips: chipsOf(chips), slots: { crop: crop, year: year, countries: [], metric: m, op: 'world' },
+        text: 'إجمالي ' + LBL[m] + ' في ' + CAR[crop] + ' موسم ' + yrLabel(year) + ': <b>' + fmt(sum) + '</b> ' + U[m] + '، مجموع <b>' + cnt + '</b> صف محمّل (بما فيهم تجميع الاتحاد الأوروبي).',
+        chart: '', follow: follow(['أكبر 5 منتجين في ' + CAR[crop] + ' ' + year, 'ملف مصر في ' + CAR[crop] + ' ' + year, 'أكبر 5 مستوردين للقمح ' + year])
+      };
+    }
+
+
     if (isRankOf) op = 'rankof';
     else if (isWhatIf && countries.length) op = 'whatif';
     else if (thr) op = 'threshold';
@@ -215,9 +253,6 @@ window.ANALYST = (function () {
     if (op === 'profile' && countries.length >= 2) op = 'compare';
     if (op === 'compare' && countries.length < 2) op = countries.length ? 'profile' : 'rank';
 
-    const chips = [];
-    const C = (k, v, inherited) => chips.push({ k: k, v: v, inh: !!inherited });
-    C('المحصول', CAR[crop], inh.indexOf('crop') >= 0);
     const slots = { crop: crop, year: year, countries: countries.slice(0, 4), metric: metric, op: op };
 
     // ---- rank of one country in a metric ----
@@ -302,11 +337,12 @@ window.ANALYST = (function () {
       C('المؤشر', LBL[m], inh.indexOf('metric') >= 0);
       C('الترتيب', (asc ? 'الأقل ' : 'الأكبر ') + n);
       if (exclAgg) C('التجميعات', 'مستبعدة');
-      const list = top.map((t, i) => (i + 1) + '. ' + cname(t.iso) + ' ' + fmt(t.v)).join('، ');
-      let txt = (asc ? 'أقل ' : 'أكبر ') + n + ' ' + (NOUN[m] || 'دول') + ' في ' + CAR[crop] + ' موسم ' + yrLabel(year) + ': ' + esc(list) + ' (من ' + arr.length + ' دولة).';
+      const valTxt = t => fmt(t.v) + (m === 'selfsuff' ? '%' : '');
+      const list = top.map((t, i) => (i + 1) + '. ' + cname(t.iso) + ' ' + valTxt(t)).join('، ');
+      let txt = (asc ? 'أقل ' : 'أكبر ') + n + ' ' + (NOUN[m] || 'دول') + ' في ' + CAR[crop] + ' موسم ' + yrLabel(year) + ': ' + esc(list) + ' (من ' + arr.length + ' دولة).' + absentNote;
       if (bothEnds) {
         const bot = arr.slice(-n).reverse();
-        txt += ' والأقل: ' + esc(bot.map(t => cname(t.iso) + ' ' + fmt(t.v)).join('، ')) + '.';
+        txt += ' والأقل: ' + esc(bot.map(t => cname(t.iso) + ' ' + valTxt(t)).join('، ')) + '.';
       }
       return {
         ok: true, chips: chipsOf(chips), slots: slots, text: txt,
