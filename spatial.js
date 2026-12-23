@@ -138,6 +138,7 @@
   var NODATA = '#d7dbdf';
 
   var egMap = null, egLayer = null, egNou = null, egBounds = null;
+  var LISA_UID = 0;
 
   function $(id) { return document.getElementById(id); }
   function fmtNum(v, dec) {
@@ -357,8 +358,9 @@
       var b = l.getBounds(); bounds = bounds ? bounds.extend(b) : b;
     });
 
-    if (sigLayers.length && ensurePatterns(egMap)) {
-      sigLayers.forEach(function (s) { s.l.setStyle({ fillColor: 'url(#lisaHatch' + s.q + ')', fillOpacity: 1 }); });
+    var egHatchId = sigLayers.length ? ensurePatterns(egMap) : null;
+    if (egHatchId) {
+      sigLayers.forEach(function (s) { s.l.setStyle({ fillColor: 'url(#lisaHatch' + s.q + '_' + egHatchId + ')', fillOpacity: 1 }); });
     }
     if (showLisa && sig.length) {
       var quads = [];
@@ -477,14 +479,15 @@
     var pane = m.getPanes().overlayPane;
     var svg = pane && pane.querySelector('svg');
     if (!svg) return false;
-    if (svg.querySelector('#lisa-defs')) return true;
+    var uid = m.__lisaUid || (m.__lisaUid = 'u' + (++LISA_UID));
+    if (svg.querySelector('#lisa-defs-' + uid)) return uid;
     var ns = 'http://www.w3.org/2000/svg';
     var defs = document.createElementNS(ns, 'defs');
-    defs.setAttribute('id', 'lisa-defs');
+    defs.setAttribute('id', 'lisa-defs-' + uid);
     [1, 2, 3, 4].forEach(function (q) {
       var c = QCOL[q];
       var pt = document.createElementNS(ns, 'pattern');
-      pt.setAttribute('id', 'lisaHatch' + q);
+      pt.setAttribute('id', 'lisaHatch' + q + '_' + uid);
       pt.setAttribute('width', '7');
       pt.setAttribute('height', '7');
       pt.setAttribute('patternUnits', 'userSpaceOnUse');
@@ -498,7 +501,7 @@
       pt.appendChild(bg); pt.appendChild(ln); defs.appendChild(pt);
     });
     svg.insertBefore(defs, svg.firstChild);
-    return true;
+    return uid;
   }
 
   function panel() {
@@ -591,14 +594,14 @@
       cl.appendChild(el);
     });
 
-    var hatch = ensurePatterns(siteMap);
+    var hatchId = ensurePatterns(siteMap);
     sig.forEach(function (u) {
       var q = li[u.code].quad;
       L.geoJSON(u.geometry, {
         style: {
           color: QCOL[q], weight: 2.2, opacity: 1,
-          fillColor: hatch ? 'url(#lisaHatch' + q + ')' : QCOL[q],
-          fillOpacity: hatch ? 1 : 0.32
+          fillColor: hatchId ? 'url(#lisaHatch' + q + '_' + hatchId + ')' : QCOL[q],
+          fillOpacity: hatchId ? 1 : 0.32
         }
       }).bindTooltip('<b>' + nameOf[u.code] + '</b><br>الإنتاجية: ' + v.values[u.code].toFixed(2) + ' طن/هكتار' +
         '<br>' + QUAD[q] + ' (p=' + li[u.code].p.toFixed(3) + ')', { sticky: true })
